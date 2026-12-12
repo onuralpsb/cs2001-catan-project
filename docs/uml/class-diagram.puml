@@ -1,0 +1,234 @@
+@startuml Hearthland
+' CS2001 Topic 50 - Hearthland: main classes, inheritance, interface implementation, associations
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Helvetica
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+hide empty members
+left to right direction
+
+package "model" {
+  abstract class Card {
+    - id : String
+    + getId() : String
+    + {abstract} getName() : String
+    + {abstract} getCategory() : CardCategory
+    + {abstract} getRulesText() : String
+  }
+  class ResourceCard {
+    - type : ResourceType
+  }
+  class EventCard {
+    - effect : EventEffect
+  }
+  abstract class BuildingCard {
+    - type : BuildingType
+    - startingCard : boolean
+    + getCost() : ResourceBundle
+    + getVictoryPoints() : int
+    + getProductionBonus() : int
+    + getHandLimitBonus() : int
+    + {abstract} getBuildRule() : BuildRule
+    + {abstract} placeInto(t : Tableau, siteId : String)
+    + onBuilt(ctx : GameContext, owner : Player)
+  }
+  class Road
+  class Settlement
+  class City
+  class Metropolis {
+    - power : MetropolisPower
+  }
+  class Knight
+
+  interface BuildRule <<interface>> {
+    + resolveTarget(t : Tableau, siteId : String) : String
+    + eligibleSites(t : Tableau) : List<SettlementSite>
+    + needsTargetSite() : boolean
+  }
+  class FreePlacementRule
+  class UpgradePlacementRule
+
+  interface EventEffect <<interface>> {
+    + getTitle() : String
+    + resolve(ctx : GameContext)
+  }
+  interface MetropolisPower <<interface>> {
+    + getProductionBonus() : int
+    + onBuilt(ctx : GameContext, owner : Player)
+    + getTiebreakAward() : Optional<Award>
+  }
+  interface PlayerAgent <<interface>> {
+    + chooseDiscards(...) : ResourceBundle
+    + chooseCharityGift(...) : CharityGift
+    + respondToTrade(...) : boolean
+  }
+  interface GameContext <<interface>> {
+    + drawResources(p : Player, n : int) : int
+    + drawAndResolveEvent(builder : Player)
+    + getAgent(p : Player) : PlayerAgent
+    + updateAwards()
+  }
+
+  class Player {
+    - id : String
+    - name : String
+    - kind : PlayerKind
+    - hand : List<ResourceCard>
+    + removeResources(b : ResourceBundle) : List<ResourceCard>
+    + getHandLimit() : int
+  }
+  class Tableau {
+    - roads : List<Road>
+    - sites : List<SettlementSite>
+    - knights : List<Knight>
+    + getBuildingPoints() : int
+    + getProductionBonus() : int
+  }
+  class SettlementSite {
+    - stack : List<BuildingCard>
+    + getTop() : BuildingCard
+  }
+  class "Deck<T extends Card>" as Deck {
+    - cards : List<T>
+    + draw() : T
+    + shuffle(r : Random)
+  }
+  class GameState {
+    - players : List<Player>
+    - market : List<BuildingCard>
+    - metropolisSupply : List<Metropolis>
+    - awardHolders : EnumMap<Award,String>
+    - phase : TurnPhase
+    + getVictoryPoints(p : Player) : int
+  }
+  class ResourceBundle <<immutable>>
+  enum Award {
+    LONGEST_ROAD
+    LARGEST_ARMY
+    + {abstract} countFor(p : Player) : int
+  }
+}
+
+package "logic" {
+  class GameEngine {
+    + produceResources()
+    + previewBuild(r : BuildRequest) : BuildPlan
+    + build(r : BuildRequest) : BuildPlan
+    + proposeTrade(o : TradeOffer) : boolean
+    + endTurn()
+  }
+  class GameFactory {
+    + {static} newGame(s : GameSetup, r : Random) : GameState
+  }
+  class CardFactory
+  class AwardResolver
+  class MarketRules
+  class StateValidator
+  class GameSession
+  interface GameListener <<interface>>
+
+  class RobberEffect
+  class CharityEffect
+  class AbundanceEffect
+  class HarvestFestivalEffect
+  class NewYearEffect
+
+  class StandardMetropolisPower
+  abstract class SideBPower
+  class RoadSurveyPower
+  class RoadTiebreakPower
+  class KnightMusterPower
+  class ArmyTiebreakPower
+
+  class ComputerAgent
+  class ComputerTurnPlanner
+}
+
+package "persistence" {
+  class GameFileStore {
+    + writeJson(p : Path, json : String)
+    + load(p : Path) : GameState
+  }
+  class GameStateCodec
+  class Json
+}
+
+package "gui" {
+  class MainFrame <<JFrame>> {
+    - MenuActionHandler <<inner ActionListener>>
+    - EngineChangeHandler <<inner GameListener>>
+    - WindowCloseHandler <<inner WindowAdapter>>
+  }
+  class TablePanel {
+    - ActionButtonHandler <<inner ActionListener>>
+  }
+  class PlayersPanel
+  class SetupDialog
+  class BuildDialog
+  class TradeDialog
+  class SwingHumanAgent
+  interface UiDialogs <<interface>>
+  class SwingUiDialogs
+  interface GameCommands <<interface>>
+}
+
+' ---- inheritance ----
+Card <|-- ResourceCard
+Card <|-- EventCard
+Card <|-- BuildingCard
+BuildingCard <|-- Road
+BuildingCard <|-- Settlement
+BuildingCard <|-- City
+BuildingCard <|-- Metropolis
+BuildingCard <|-- Knight
+SideBPower <|-- RoadSurveyPower
+SideBPower <|-- RoadTiebreakPower
+SideBPower <|-- KnightMusterPower
+SideBPower <|-- ArmyTiebreakPower
+
+' ---- interface implementation ----
+BuildRule <|.. FreePlacementRule
+BuildRule <|.. UpgradePlacementRule
+EventEffect <|.. RobberEffect
+EventEffect <|.. CharityEffect
+EventEffect <|.. AbundanceEffect
+EventEffect <|.. HarvestFestivalEffect
+EventEffect <|.. NewYearEffect
+MetropolisPower <|.. StandardMetropolisPower
+MetropolisPower <|.. SideBPower
+PlayerAgent <|.. ComputerAgent
+PlayerAgent <|.. SwingHumanAgent
+GameContext <|.. GameEngine
+UiDialogs <|.. SwingUiDialogs
+GameCommands <|.. MainFrame
+
+' ---- composition / aggregation / association ----
+EventCard o--> "1" EventEffect
+Metropolis o--> "1" MetropolisPower
+BuildingCard ..> BuildRule : getBuildRule()
+GameState *--> "3..4" Player
+GameState *--> "5" Deck : resource, discard,\nbuilding, event, event discard
+GameState o--> "0..5" BuildingCard : market
+Player *--> "1" Tableau
+Player o--> "*" ResourceCard : hand
+Tableau o--> "*" SettlementSite
+SettlementSite o--> "1..3" BuildingCard
+GameEngine --> "1" GameState
+GameEngine ..> PlayerAgent : asks
+GameEngine ..> AwardResolver
+GameEngine ..> MarketRules
+GameFactory ..> CardFactory
+GameSession *--> "1" GameEngine
+GameEngine o--> "*" GameListener
+GameFileStore ..> GameStateCodec
+GameStateCodec ..> Json
+GameStateCodec ..> StateValidator
+MainFrame *--> "0..1" GameSession
+MainFrame *--> TablePanel
+MainFrame *--> PlayersPanel
+MainFrame --> UiDialogs
+MainFrame --> GameFileStore
+MainFrame ..> ComputerTurnPlanner
+TablePanel --> GameCommands
+@enduml

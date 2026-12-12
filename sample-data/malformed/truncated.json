@@ -1,0 +1,48 @@
+{
+  "format": "hearthland-save",
+  "version": 1,
+  "savedAt": "2026-12-12T09:50:40.075871Z",
+  "settings": {
+    "metropolisSide": "A"
+  },
+  "turn": {
+    "number": 1,
+    "activePlayer": "P2",
+    "phase": "PRODUCTION",
+    "tradeUsed": false,
+    "exchangeUsed": false,
+    "winner": null
+  },
+  "players": [
+    {
+      "id": "P1",
+      "name": "Onur",
+      "kind": "HUMAN",
+      "hand": ["R-GRAIN-03", "R-WOOD-07"],
+      "roads": ["S-ROAD-1"],
+      "sites": [
+        ["S-SETTLEMENT-4"]
+      ],
+      "knights": []
+    },
+    {
+      "id": "P2",
+      "name": "Çağrı",
+      "kind": "COMPUTER",
+      "hand": ["R-WOOD-10", "R-BRICK-10"],
+      "roads": ["S-ROAD-2"],
+      "sites": [
+        ["S-SETTLEMENT-1"]
+      ],
+      "knights": []
+    },
+    {
+      "id": "P3",
+      "name": "Bot Ayla",
+      "kind": "COMPUTER",
+      "hand": ["R-ORE-12", "R-ORE-13"],
+      "roads": ["S-ROAD-3"],
+      "sites": [
+        ["S-SETTLEMENT-2"]
+      ],
+      "knights":

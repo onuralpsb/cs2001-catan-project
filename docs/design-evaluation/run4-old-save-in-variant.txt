@@ -1,0 +1,1 @@
+SaveFormatException: The saved game is missing cards: [E-MARKETDAY].

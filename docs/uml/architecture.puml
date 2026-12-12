@@ -1,0 +1,80 @@
+@startuml Architecture
+' Hearthland - layered architecture: GUI -> logic -> model, persistence beside logic
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Helvetica
+skinparam shadowing false
+skinparam packageStyle rectangle
+hide empty members
+
+package "app" {
+  class Main
+}
+package "gui (Swing, EDT only)" as gui {
+  class MainFrame <<JFrame>>
+  class TablePanel
+  class PlayersPanel
+  class SetupDialog
+  class BuildDialog
+  class TradeDialog
+  class SwingHumanAgent
+  interface GameCommands
+  interface UiDialogs
+  class SwingUiDialogs
+}
+package "logic" {
+  class GameSession {
+    - file : Path
+    - dirty : boolean
+  }
+  class GameEngine
+  interface GameListener
+  class GameFactory
+  class CardFactory
+  class AwardResolver
+  class MarketRules
+  class StateValidator
+  class ComputerAgent
+  class ComputerTurnPlanner
+}
+package "model" {
+  class GameState
+  interface GameContext
+  interface PlayerAgent
+}
+package "persistence" {
+  class GameFileStore
+  class GameStateCodec
+  class Json
+}
+
+Main ..> MainFrame : invokeLater
+MainFrame ..|> GameCommands
+TablePanel --> GameCommands : button events
+MainFrame *--> TablePanel
+MainFrame *--> PlayersPanel
+MainFrame ..> SetupDialog
+MainFrame ..> BuildDialog
+MainFrame ..> TradeDialog
+MainFrame --> UiDialogs
+SwingUiDialogs ..|> UiDialogs
+MainFrame *--> "0..1" GameSession
+MainFrame --> GameFileStore : SwingWorker
+MainFrame ..> ComputerTurnPlanner : Swing Timer
+
+GameSession *--> GameEngine
+GameEngine ..|> GameContext
+GameEngine --> GameState
+GameEngine o--> "*" GameListener
+GameEngine ..> AwardResolver
+GameEngine ..> MarketRules
+GameEngine --> "3..4" PlayerAgent
+ComputerAgent ..|> PlayerAgent
+SwingHumanAgent ..|> PlayerAgent
+GameFactory ..> CardFactory
+GameFactory ..> GameState : creates
+
+GameFileStore ..> GameStateCodec
+GameStateCodec ..> Json
+GameStateCodec ..> StateValidator
+GameStateCodec ..> GameState : encode / decode
+@enduml

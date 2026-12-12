@@ -1,0 +1,129 @@
+@startuml DomainModel
+' Hearthland - domain model: card hierarchy, rule interfaces and composition
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Helvetica
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 50
+hide empty members
+
+abstract class Card {
+  - id : String
+  + getId() : String
+  + {abstract} getName() : String
+  + {abstract} getCategory() : CardCategory
+  + {abstract} getRulesText() : String
+}
+class ResourceCard {
+  - type : ResourceType
+}
+class EventCard {
+  - effect : EventEffect
+  + resolve(ctx : GameContext)
+}
+abstract class BuildingCard {
+  - type : BuildingType
+  + getCost() : ResourceBundle
+  + getVictoryPoints() : int
+  + getProductionBonus() : int
+  + getHandLimitBonus() : int
+  + {abstract} getBuildRule() : BuildRule
+  + {abstract} placeInto(t : Tableau, siteId : String)
+  + onBuilt(ctx : GameContext, owner : Player)
+}
+class Road
+class Settlement {
+  + onBuilt(...) : reveals an event
+}
+class City {
+  + getProductionBonus() : 1
+}
+class Metropolis {
+  - side : MetropolisSide
+  - power : MetropolisPower
+}
+class Knight {
+  + getHandLimitBonus() : 1
+}
+
+interface BuildRule {
+  + resolveTarget(t, siteId) : String
+  + eligibleSites(t) : List<SettlementSite>
+}
+class FreePlacementRule
+class UpgradePlacementRule {
+  ON_SETTLEMENT
+  ON_CITY
+}
+
+interface EventEffect {
+  + resolve(ctx : GameContext)
+}
+class RobberEffect
+class CharityEffect
+class AbundanceEffect
+class HarvestFestivalEffect
+class NewYearEffect
+
+interface MetropolisPower {
+  + getProductionBonus() : int
+  + onBuilt(ctx, owner)
+  + getTiebreakAward() : Optional<Award>
+}
+class StandardMetropolisPower
+abstract class SideBPower
+class RoadSurveyPower
+class RoadTiebreakPower
+class KnightMusterPower
+class ArmyTiebreakPower
+
+class Player {
+  - id : String
+  - name : String
+  - kind : PlayerKind
+  + getHandLimit() : int
+}
+class Tableau {
+  + getBuildingPoints() : int
+  + getProductionBonus() : int
+  + getHandLimitBonus() : int
+}
+class SettlementSite {
+  + getTop() : BuildingCard
+}
+
+Card <|-- ResourceCard
+Card <|-- EventCard
+Card <|-- BuildingCard
+BuildingCard <|-- Road
+BuildingCard <|-- Settlement
+BuildingCard <|-- City
+BuildingCard <|-- Metropolis
+BuildingCard <|-- Knight
+
+BuildRule <|.. FreePlacementRule
+BuildRule <|.. UpgradePlacementRule
+BuildingCard ..> BuildRule : getBuildRule()
+
+EventCard *--> "1" EventEffect
+EventEffect <|.. RobberEffect
+EventEffect <|.. CharityEffect
+EventEffect <|.. AbundanceEffect
+EventEffect <|.. HarvestFestivalEffect
+EventEffect <|.. NewYearEffect
+
+Metropolis *--> "1" MetropolisPower
+MetropolisPower <|.. StandardMetropolisPower
+MetropolisPower <|.. SideBPower
+SideBPower <|-- RoadSurveyPower
+SideBPower <|-- RoadTiebreakPower
+SideBPower <|-- KnightMusterPower
+SideBPower <|-- ArmyTiebreakPower
+
+Player *--> "1" Tableau
+Player o--> "0..*" ResourceCard : hand
+Tableau o--> "0..*" Road
+Tableau *--> "0..*" SettlementSite
+Tableau o--> "0..*" Knight
+SettlementSite o--> "1..3" BuildingCard : stack\n(Settlement, City, Metropolis)
+@enduml

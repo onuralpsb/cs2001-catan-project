@@ -1,0 +1,75 @@
+{
+  "format": "hearthland-save",
+  "version": 7,
+  "savedAt": "2026-12-12T09:50:40.075871Z",
+  "settings": {
+    "metropolisSide": "A"
+  },
+  "turn": {
+    "number": 1,
+    "activePlayer": "P2",
+    "phase": "PRODUCTION",
+    "tradeUsed": false,
+    "exchangeUsed": false,
+    "winner": null
+  },
+  "players": [
+    {
+      "id": "P1",
+      "name": "Onur",
+      "kind": "HUMAN",
+      "hand": ["R-GRAIN-03", "R-WOOD-07"],
+      "roads": ["S-ROAD-1"],
+      "sites": [
+        ["S-SETTLEMENT-4"]
+      ],
+      "knights": []
+    },
+    {
+      "id": "P2",
+      "name": "Çağrı",
+      "kind": "COMPUTER",
+      "hand": ["R-WOOD-10", "R-BRICK-10"],
+      "roads": ["S-ROAD-2"],
+      "sites": [
+        ["S-SETTLEMENT-1"]
+      ],
+      "knights": []
+    },
+    {
+      "id": "P3",
+      "name": "Bot Ayla",
+      "kind": "COMPUTER",
+      "hand": ["R-ORE-12", "R-ORE-13"],
+      "roads": ["S-ROAD-3"],
+      "sites": [
+        ["S-SETTLEMENT-2"]
+      ],
+      "knights": []
+    },
+    {
+      "id": "P4",
+      "name": "Bot Kerem",
+      "kind": "COMPUTER",
+      "hand": ["R-ORE-07", "R-ORE-02"],
+      "roads": ["S-ROAD-4"],
+      "sites": [
+        ["S-SETTLEMENT-3"]
+      ],
+      "knights": []
+    }
+  ],
+  "resourceDeck": ["R-ORE-10", "R-BRICK-05", "R-GRAIN-10", "R-ORE-05", "R-GRAIN-04", "R-GRAIN-12", "R-BRICK-11", "R-BRICK-04", "R-GRAIN-07", "R-ORE-03", "R-WOOL-06", "R-BRICK-08", "R-GRAIN-05", "R-GRAIN-01", "R-WOOL-12", "R-WOOL-13", "R-WOOD-11", "R-BRICK-09", "R-ORE-11", "R-ORE-06", "R-GRAIN-09", "R-WOOD-03", "R-WOOD-04", "R-BRICK-03", "R-WOOL-10", "R-ORE-04", "R-WOOL-14", "R-WOOL-02", "R-WOOD-06", "R-WOOD-08", "R-WOOL-08", "R-WOOL-01", "R-ORE-01", "R-GRAIN-11", "R-GRAIN-02", "R-WOOD-09", "R-WOOL-03", "R-GRAIN-08", "R-WOOD-05", "R-ORE-08", "R-ORE-09", "R-WOOD-02", "R-GRAIN-06", "R-WOOL-04", "R-BRICK-01", "R-BRICK-07", "R-WOOL-09", "R-WOOD-01", "R-WOOL-07", "R-BRICK-06", "R-BRICK-02", "R-WOOL-05", "R-WOOL-11"],
+  "resourceDiscard": [],
+  "buildingDeck": ["B-ROAD-02", "B-ROAD-07", "B-ROAD-09", "B-CITY-02", "B-ROAD-03", "B-SETTLEMENT-03", "B-SETTLEMENT-10", "B-KNIGHT-03", "B-SETTLEMENT-11", "B-SETTLEMENT-01", "B-SETTLEMENT-06", "B-SETTLEMENT-05", "B-KNIGHT-01", "B-KNIGHT-04", "B-ROAD-04", "B-KNIGHT-05", "B-ROAD-10", "B-KNIGHT-08", "B-KNIGHT-06", "B-SETTLEMENT-09", "B-KNIGHT-02", "B-SETTLEMENT-04", "B-ROAD-05", "B-SETTLEMENT-08", "B-CITY-01", "B-ROAD-06", "B-CITY-03", "B-ROAD-01", "B-CITY-05"],
+  "market": ["B-SETTLEMENT-02", "B-SETTLEMENT-07", "B-KNIGHT-07", "B-ROAD-08", "B-CITY-04"],
+  "metropolisSupply": ["M-1", "M-2", "M-3", "M-4"],
+  "eventDeck": ["E-ABUNDANCE", "E-ROBBER-1", "E-ROBBER-3", "E-NEWYEAR", "E-ROBBER-2", "E-HARVEST", "E-CHARITY"],
+  "eventDiscard": [],
+  "box": [],
+  "awards": {
+    "LONGEST_ROAD": null,
+    "LARGEST_ARMY": null
+  },
+  "log": ["New game: 4 players, metropolis side A.", "Çağrı holds the marked starting settlement and begins.", "Turn 1: Çağrı."]
+}

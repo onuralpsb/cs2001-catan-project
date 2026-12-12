@@ -1,0 +1,109 @@
+diff --git a/src/main/java/edu/cs2001/hearthland/logic/CardFactory.java b/src/main/java/edu/cs2001/hearthland/logic/CardFactory.java
+--- a/src/main/java/edu/cs2001/hearthland/logic/CardFactory.java
++++ b/src/main/java/edu/cs2001/hearthland/logic/CardFactory.java
+@@ -3,6 +3,7 @@
+ import edu.cs2001.hearthland.logic.effects.AbundanceEffect;
+ import edu.cs2001.hearthland.logic.effects.CharityEffect;
+ import edu.cs2001.hearthland.logic.effects.HarvestFestivalEffect;
++import edu.cs2001.hearthland.logic.effects.MarketDayEffect;
+ import edu.cs2001.hearthland.logic.effects.NewYearEffect;
+ import edu.cs2001.hearthland.logic.effects.RobberEffect;
+ import edu.cs2001.hearthland.logic.powers.ArmyTiebreakPower;
+@@ -126,6 +127,7 @@
+         events.add(new EventCard("E-ABUNDANCE", new AbundanceEffect()));
+         events.add(new EventCard("E-HARVEST", new HarvestFestivalEffect()));
+         events.add(new EventCard("E-NEWYEAR", new NewYearEffect()));
++        events.add(new EventCard("E-MARKETDAY", new MarketDayEffect()));
+ 
+         return new CardSet(List.copyOf(resources), List.copyOf(startSettlements), List.copyOf(startRoads),
+                 List.copyOf(buildings), List.copyOf(metropolises), List.copyOf(events));
+diff --git a/src/main/java/edu/cs2001/hearthland/logic/effects/MarketDayEffect.java b/src/main/java/edu/cs2001/hearthland/logic/effects/MarketDayEffect.java
+new file mode 100644
+--- /dev/null
++++ b/src/main/java/edu/cs2001/hearthland/logic/effects/MarketDayEffect.java
+@@ -0,0 +1,39 @@
++package edu.cs2001.hearthland.logic.effects;
++
++import edu.cs2001.hearthland.model.EventEffect;
++import edu.cs2001.hearthland.model.GameContext;
++import edu.cs2001.hearthland.model.Player;
++
++/**
++ * Market Day (design-evaluation exercise, house rule): every player holding fewer than
++ * {@value #THRESHOLD} resource cards draws 1 resource card.
++ */
++public final class MarketDayEffect implements EventEffect {
++
++    public static final int THRESHOLD = 3;
++
++    @Override
++    public String getTitle() {
++        return "Market Day";
++    }
++
++    @Override
++    public String getRulesText() {
++        return "Every player with fewer than 3 resource cards in hand draws 1 resource card.";
++    }
++
++    @Override
++    public void resolve(GameContext context) {
++        boolean anyone = false;
++        for (Player p : context.getPlayersFromActive()) {
++            if (p.getHandSize() < THRESHOLD) {
++                int n = context.drawResources(p, 1);
++                context.log("Market Day: " + p.getName() + " draws " + n + " resource card(s).");
++                anyone = true;
++            }
++        }
++        if (!anyone) {
++            context.log("Market Day: every player already holds 3 or more cards, nobody draws.");
++        }
++    }
++}
+diff --git a/src/test/java/edu/cs2001/hearthland/logic/EventEffectTest.java b/src/test/java/edu/cs2001/hearthland/logic/EventEffectTest.java
+--- a/src/test/java/edu/cs2001/hearthland/logic/EventEffectTest.java
++++ b/src/test/java/edu/cs2001/hearthland/logic/EventEffectTest.java
+@@ -3,6 +3,7 @@
+ import edu.cs2001.hearthland.logic.effects.AbundanceEffect;
+ import edu.cs2001.hearthland.logic.effects.CharityEffect;
+ import edu.cs2001.hearthland.logic.effects.HarvestFestivalEffect;
++import edu.cs2001.hearthland.logic.effects.MarketDayEffect;
+ import edu.cs2001.hearthland.logic.effects.NewYearEffect;
+ import edu.cs2001.hearthland.logic.effects.RobberEffect;
+ import edu.cs2001.hearthland.model.Award;
+@@ -132,5 +133,18 @@
+         for (Player p : s.getPlayers()) {
+             assertEquals(1, p.getHandSize());
+         }
++    }
++
++    @Test
++    void marketDayGivesOneCardToPlayersWithFewerThanThree() {
++        TestFixtures.give(s, p1, ResourceBundle.of(ResourceType.ORE, 3));   // boundary: exactly 3 -> nothing
++        TestFixtures.give(s, p2, ResourceBundle.of(ResourceType.WOOL, 2));  // 2 -> draws 1
++        // p3 has an empty hand -> draws 1
++        resolve(new MarketDayEffect());
++        assertEquals(3, p1.getHandSize());
++        assertEquals(3, p2.getHandSize());
++        assertEquals(1, p3.getHandSize());
++        resolve(new MarketDayEffect());                                     // p3 still below 3
++        assertEquals(List.of(3, 3, 2), List.of(p1.getHandSize(), p2.getHandSize(), p3.getHandSize()));
+     }
+ }
+diff --git a/src/test/java/edu/cs2001/hearthland/model/PolymorphismTest.java b/src/test/java/edu/cs2001/hearthland/model/PolymorphismTest.java
+--- a/src/test/java/edu/cs2001/hearthland/model/PolymorphismTest.java
++++ b/src/test/java/edu/cs2001/hearthland/model/PolymorphismTest.java
+@@ -105,9 +105,9 @@
+         assertEquals(61, set.resources().size());
+         assertEquals(34, set.buildingDeck().size());
+         assertEquals(4, set.metropolises().size());
+-        assertEquals(7, set.events().size());
+-        assertEquals(114, set.size(), "120 cards minus 2 special-point cards (Award) and 4 rule-summary cards");
+-        assertEquals(114, set.byId().size(), "all ids unique");
++        assertEquals(7 + 1, set.events().size(), "7 printed events + Market Day (house rule)");
++        assertEquals(115, set.size(), "114 playable cards of the box + Market Day (house rule)");
++        assertEquals(115, set.byId().size(), "all ids unique");
+         assertEquals(3, set.events().stream().filter(e -> e.getName().equals("Robber")).count());
+         assertInstanceOf(RoadSurveyPower.class, set.metropolises().get(0).getPower());
+     }

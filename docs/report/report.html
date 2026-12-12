@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hearthland — CS2001 Technical Report</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm;
+          @bottom-left { content: "Hearthland — CS2001 Topic 50"; font: 8pt "Helvetica Neue", Arial, sans-serif; color: #7a8a82; }
+          @bottom-right { content: counter(page); font: 8pt "Helvetica Neue", Arial, sans-serif; color: #7a8a82; } }
+  @page :first { margin: 0; }
+  :root { --ink: #1d2a24; --muted: #5b6b63; --accent: #2f5d46; --rule: #c9d3cd; --tint: #eef3f0; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); font-size: 10.3pt;
+         line-height: 1.45; margin: 0; }
+  h1, h2, h3 { color: var(--accent); line-height: 1.2; }
+  h2 { font-size: 15pt; margin: 0 0 6pt; padding-bottom: 3pt; border-bottom: 1.5pt solid var(--accent);
+       break-after: avoid; }
+  h2.section { break-before: page; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 8.6pt; background: var(--tint); padding: 0 2pt;
+         border-radius: 2pt; }
+  pre { font-family: Menlo, Consolas, monospace; font-size: 8.1pt; line-height: 1.35; background: #f5f7f6;
+        border-left: 3pt solid var(--accent); padding: 6pt 8pt; margin: 4pt 0 8pt; white-space: pre-wrap;
+        break-inside: avoid; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  td code, th code, figcaption code { font-size: 0.9em; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 9pt; font-size: 8.8pt; }
+  th, td { border: 0.6pt solid var(--rule); padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: var(--tint); color: var(--accent); font-weight: 600; }
+  tr { break-inside: avoid; }
+  figure { margin: 6pt 0 10pt; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 0.6pt solid var(--rule); }
+  figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 3pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+  .two figure { margin: 4pt 0; }
+  .note { background: var(--tint); border-left: 3pt solid var(--accent); padding: 5pt 8pt; margin: 6pt 0 9pt;
+          font-size: 9.4pt; break-inside: avoid; }
+  .small { font-size: 8.6pt; color: var(--muted); }
+  .appendix table { font-size: 7.4pt; table-layout: fixed; }
+  .appendix td, .appendix th { overflow-wrap: anywhere; }
+  .appendix th:nth-child(1) { width: 4.5%; }
+  .appendix th:nth-child(2) { width: 21%; }
+  .appendix th:nth-child(3) { width: 26%; }
+  .appendix th:nth-child(4) { width: 28%; }
+  .appendix th:nth-child(5) { width: 14%; }
+  .appendix th:nth-child(6) { width: 6.5%; }
+  .appendix td:nth-child(1) { font-weight: 600; }
+  .appendix h3 { margin-top: 8pt; }
+  .landscape { page: wide; }
+  @page wide { size: A4 landscape; margin: 12mm 12mm 16mm;
+          @bottom-right { content: counter(page); font: 8pt "Helvetica Neue", Arial, sans-serif; color: #7a8a82; } }
+
+  /* cover */
+  .cover { height: 296mm; break-after: page; padding: 34mm 24mm 22mm; display: flex; flex-direction: column;
+           background: linear-gradient(160deg, #234836 0%, #2f5d46 55%, #3f7559 100%); color: #f4f1e8; }
+  .cover .kicker { letter-spacing: .14em; text-transform: uppercase; font-size: 10pt; opacity: .85; }
+  .cover h1 { color: #fff; font-size: 40pt; margin: 10pt 0 4pt; letter-spacing: -.01em; }
+  .cover .sub { font-size: 15pt; opacity: .95; margin-bottom: 24pt; }
+  .cover .cards { display: flex; gap: 10pt; margin: 6pt 0 26pt; }
+  .cover .card { width: 64pt; height: 96pt; border-radius: 7pt; background: #fbf6e9; position: relative;
+                 box-shadow: 0 3pt 8pt rgba(0,0,0,.25); overflow: hidden; }
+  .cover .card i { position: absolute; left: 0; right: 0; top: 0; height: 18pt; }
+  .cover table { width: auto; font-size: 11pt; color: #fff; margin-top: auto; }
+  .cover th, .cover td { border: none; padding: 2pt 18pt 2pt 0; background: none; color: #fff; }
+  .cover th { opacity: .75; font-weight: 400; }
+  .toc { columns: 2; column-gap: 18pt; font-size: 9.8pt; margin-top: 4pt; }
+  .toc li { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="kicker">CS2001 Object-Oriented Programming · Group Project · Topic 50</div>
+  <h1>Hearthland</h1>
+  <div class="sub">A Java Swing implementation of the 2026 CATAN card game<br>Technical report</div>
+  <div class="cards">
+    <div class="card"><i style="background:#3f7fb8"></i></div>
+    <div class="card"><i style="background:#d6a531"></i></div>
+    <div class="card"><i style="background:#e07a2c"></i></div>
+    <div class="card"><i style="background:#c5414b"></i></div>
+    <div class="card"><i style="background:#7d5bb5"></i></div>
+  </div>
+  <table>
+    <tr><th>Students</th><td>Onur Alp Sabuncu — 230201045</td></tr>
+    <tr><th></th><td>Çağrı Oyar — 230201017</td></tr>
+    <tr><th>Platform</th><td>Java 21 · Swing · Maven · JUnit 5</td></tr>
+    <tr><th>Version</th><td>Hearthland 1.0 · December 2026</td></tr>
+  </table>
+</section>
+
+<h2>Contents</h2>
+<ol class="toc">
+  <li>Problem and scope</li>
+  <li>Functional requirements</li>
+  <li>Architecture</li>
+  <li>UML model</li>
+  <li>Use of OOP concepts</li>
+  <li>GUI design</li>
+  <li>Important business rules</li>
+  <li>Persistence</li>
+  <li>Testing</li>
+  <li>Design evaluation</li>
+  <li>Limitations</li>
+  <li>Individual contributions</li>
+  <li>AI-use statement</li>
+  <li>Appendix A — Test-case table</li>
+  <li>Appendix B — Full class diagram</li>
+</ol>
+
+<h3>1. Problem and scope</h3>
+<p>The project topic (Topic 50 of the course topic guide) asks for a desktop implementation of
+<em>Catan</em>. We implemented the <strong>2026 CATAN card game</strong> by Benjamin Teuber
+(Kosmos; English edition <em>CATAN – On the Road</em>), for which we had the Turkish rulebook.
+It is a card-building game for 3–4 players. Players produce resource cards, trade once per turn,
+build roads, settlements, cities, metropolises and knights from a shared five-card market, react
+to event cards, and compete for the <em>Longest Road</em> and <em>Largest Army</em> special
+cards. The first player to have 7 victory points (VP) <em>on their own turn</em> wins.</p>
+<p>The topic guide requires a game setup, checks for legal actions, phase feedback, a result
+screen with restart, an in-app rules panel, and a private handover screen for hot-seat play with
+hidden hands. All of these are implemented. Humans and computer players can be mixed freely, as
+long as there is at least one human.</p>
+<div class="note"><strong>Naming.</strong> The rules are implemented as printed, apart from a few
+documented interpretations (§7). The application uses its own name, <em>Hearthland</em>, and
+its own card design, painted with Java 2D. It contains no artwork, logo or trade dress of the
+commercial product.</div>
+<p><strong>In scope:</strong> the full rule set with both metropolis sides (A and B), 3- and
+4-player games, hot-seat play, computer players, save/load, the rules panel and the result
+screen. <strong>Out of scope:</strong> network play, animations, sound, the physical
+rule-summary cards (their content is in the rules panel), and any language other than English.</p>
+
+<h3>2. Functional requirements</h3>
+<table style="font-size:8.3pt">
+  <tr><th style="width:9%">ID</th><th>Requirement</th><th style="width:30%">Where</th></tr>
+  <tr><td>F1</td><td>Set up a game: 3–4 players, names, human/computer, metropolis side, recommended first market, optional seed; every invalid input reported at once</td><td><code>SetupDialog</code>, <code>GameSetup.validate</code></td></tr>
+  <tr><td>F2</td><td>Production phase: everyone draws 1 card; the active player draws +1 per City, +2 per side-A / +1 per side-B Metropolis</td><td><code>GameEngine.produceResources</code></td></tr>
+  <tr><td>F3</td><td>Build from the market (or the metropolis supply) with full legality preview, placement rules and the road exchange</td><td><code>BuildDialog</code>, <code>previewBuild</code>, <code>build</code></td></tr>
+  <tr><td>F4</td><td>Trade once per turn with any player (both sides non-empty, no type on both sides); the partner draws one card if the trade is accepted</td><td><code>TradeDialog</code>, <code>proposeTrade</code></td></tr>
+  <tr><td>F5</td><td>Resolve events after every Settlement: Robber, Charity, Abundance, Harvest Festival, New Year</td><td><code>logic.effects.*</code></td></tr>
+  <tr><td>F6</td><td>Award Longest Road (≥3 roads) and Largest Army (≥2 knights), +2 VP each; side-B tiebreak powers</td><td><code>AwardResolver</code></td></tr>
+  <tr><td>F7</td><td>Detect the winner (7 VP on their own turn), show a result screen, restart</td><td><code>checkVictory</code>, result screen</td></tr>
+  <tr><td>F8</td><td>Hot-seat privacy: hide the hand until the next human confirms</td><td><code>TablePanel</code> handover card</td></tr>
+  <tr><td>F9</td><td>Computer players take their turns automatically and decide on discards, gifts and trades</td><td><code>ComputerAgent</code>, <code>ComputerTurnPlanner</code></td></tr>
+  <tr><td>F10</td><td>Players table that can be sorted and filtered, with details of the selected player; game log; rules panel</td><td><code>PlayersPanel</code>, <code>LogPanel</code>, <code>RulesPanel</code></td></tr>
+  <tr><td>F11</td><td>Save and open games (JSON), with an unsaved-changes warning (save / discard / cancel)</td><td><code>GameFileStore</code>, <code>MainFrame</code></td></tr>
+</table>
+<p><strong>Non-functional:</strong> Swing work runs only on the event-dispatch thread (EDT); file
+input/output runs in a <code>SwingWorker</code>; rejected operations change nothing; there are no
+runtime dependencies; and the window works from 1000×700 pixels upwards.</p>
+
+<h2 style="margin-top:8pt">3. Architecture</h2>
+<p>The code is split into five packages with one-way dependencies:
+<code>gui → logic → model</code>, and <code>persistence → model/logic</code>. The model does
+not know about Swing or files. The GUI never changes game state directly. It calls the engine,
+which validates every request and then notifies listeners.</p>
+<figure><img src="../uml/architecture.png" alt="Package architecture" style="max-height:64mm">
+<figcaption>Figure 1 — Packages and the main dependencies (PlantUML source: <code>docs/uml/architecture.puml</code>).</figcaption></figure>
+<table style="font-size:8.3pt">
+  <tr><th style="width:17%">Package</th><th style="width:9%">Classes</th><th>Responsibility</th></tr>
+  <tr><td><code>app</code></td><td>1</td><td><code>Main</code>: installs the look and feel and creates the window on the EDT (<code>invokeLater</code>).</td></tr>
+  <tr><td><code>model</code></td><td>32</td><td>The domain: the card hierarchy, <code>Player</code>, <code>Tableau</code>, <code>SettlementSite</code>, <code>Deck</code>, <code>GameState</code>, the immutable <code>ResourceBundle</code>, and the interfaces <code>BuildRule</code>, <code>EventEffect</code>, <code>MetropolisPower</code>, <code>PlayerAgent</code>, <code>GameContext</code>.</td></tr>
+  <tr><td><code>logic</code></td><td>27</td><td><code>GameEngine</code> (all rules), <code>GameFactory</code>/<code>CardFactory</code> (setup), <code>AwardResolver</code>, <code>MarketRules</code>, <code>StateValidator</code>, <code>GameSession</code> (current file, dirty flag), plus the sub-packages <code>effects</code>, <code>powers</code> and <code>ai</code>.</td></tr>
+  <tr><td><code>persistence</code></td><td>4</td><td><code>Json</code> (RFC 8259 reader/writer), <code>GameStateCodec</code> (state ↔ JSON with validation), <code>GameFileStore</code> (safe file handling).</td></tr>
+  <tr><td><code>gui</code></td><td>19</td><td><code>MainFrame</code> and panels, dialogs, custom-painted card components, the Swing <code>PlayerAgent</code>, and <code>UiDialogs</code> (an interface, so GUI tests can script message boxes).</td></tr>
+</table>
+<p><strong>Control flow of one action.</strong> A <code>TablePanel</code> button calls
+<code>GameCommands</code> (implemented by <code>MainFrame</code>); the engine validates, applies, logs and
+fires <code>GameListener.gameChanged()</code> to refresh the views. Bot turns run one step per
+<code>javax.swing.Timer</code> tick, so the EDT never blocks.</p>
+
+<h2 class="section">4. UML model</h2>
+<figure><img src="../uml/domain-model.png" alt="Domain model" style="max-height:178mm">
+<figcaption>Figure 2 — Domain model: inheritance (solid line, hollow triangle), interface realisation
+(dashed line), composition (filled diamond) and aggregation (hollow diamond). The full class
+diagram with every package is in Appendix B.</figcaption></figure>
+<p><strong>Relationships explained.</strong></p>
+<ul>
+  <li><strong>Inheritance:</strong> <code>Card</code> is abstract with three subclasses.
+  <code>BuildingCard</code> is itself abstract, with five concrete buildings. <code>SideBPower</code>
+  is abstract with four powers.</li>
+  <li><strong>Interface realisation:</strong> <code>BuildRule</code> (2 implementations),
+  <code>EventEffect</code> (5), <code>MetropolisPower</code> (standard + side B),
+  <code>PlayerAgent</code> (computer, Swing human, and a scripted test agent),
+  <code>GameContext</code> (the engine), <code>UiDialogs</code> (Swing, and a scripted
+  implementation for tests).</li>
+  <li><strong>Composition:</strong> a <code>Player</code> owns its <code>Tableau</code>; a
+  <code>Tableau</code> owns its <code>SettlementSite</code> stacks; an <code>EventCard</code> is
+  built with exactly one <code>EventEffect</code>; a <code>Metropolis</code> with exactly one
+  <code>MetropolisPower</code>. <code>GameState</code> owns 3–4 players and five decks.</li>
+  <li><strong>Aggregation and association:</strong> hands, the market and the stacks
+  <em>refer to</em> card objects that move between them. Each physical card exists exactly once,
+  and <code>StateValidator</code> checks this.</li>
+</ul>
+
+<h2 class="section">5. Use of OOP concepts</h2>
+<h3>Encapsulation</h3>
+<p>All fields are private. Collections are returned as unmodifiable views (a test proves that
+<code>player.getHand().add(…)</code> throws). Mutators that could break an invariant are
+package-private and are used only by the engine and the factory. For example,
+<code>Player.removeResources</code> is all-or-nothing: it checks the whole bundle before removing
+anything. <code>ResourceBundle</code> is immutable, so a cost can never be modified by mistake.</p>
+<h3>Abstract class, inheritance and polymorphism</h3>
+<p><code>BuildingCard</code> declares what every building must define and provides shared
+behaviour (cost, the default "when built" hook). Each subclass overrides only what differs:</p>
+<pre><code>public final class City extends BuildingCard {
+    @Override public int getVictoryPoints()   { return 2; }
+    @Override public int getProductionBonus() { return 1; }
+    @Override public BuildRule getBuildRule() { return UpgradePlacementRule.ON_SETTLEMENT; }
+    @Override public void placeInto(Tableau t, String siteId) { t.upgradeSite(siteId, this); }
+}</code></pre>
+<p>The engine and the scoreboard work only through superclass references. For example,
+<code>Tableau.getBuildingPoints()</code> sums <code>getVictoryPoints()</code> over the visible
+<code>BuildingCard</code>s, and <code>build()</code> calls <code>card.onBuilt(this, player)</code>.
+A Settlement then reveals an event, while a side-B Metropolis delegates to its power.</p>
+<h3>Interfaces with several implementations</h3>
+<p><code>BuildRule</code> separates <em>where</em> a building may go from <em>what</em> it is:
+<code>FreePlacementRule</code> (Road, Settlement, Knight) and <code>UpgradePlacementRule</code>
+(City on a visible Settlement, Metropolis on a visible City). <code>EventEffect</code> and
+<code>MetropolisPower</code> let new cards be added without touching the engine; §10 tests this.
+<code>PlayerAgent</code> lets the engine ask "which cards do you discard?" without knowing whether
+a human dialog or the computer answers.</p>
+<h3>Composition over conditionals</h3>
+<pre><code>events.add(new EventCard("E-HARVEST", new HarvestFestivalEffect()));        // CardFactory
+metropolises.add(new Metropolis("M-" + i, metropolisPower(i, side)));
+...
+public void resolve(GameContext context) { effect.resolve(context); }       // EventCard</code></pre>
+<h3>Swing event handling</h3>
+<p>Events are handled by <strong>private inner classes</strong>:
+<code>MainFrame.MenuActionHandler</code> (an <code>ActionListener</code> for menu items and
+welcome buttons), <code>EngineChangeHandler</code> (a <code>GameListener</code>),
+<code>WindowCloseHandler</code> (a <code>WindowAdapter</code> that runs the unsaved-changes check)
+and <code>TablePanel.ActionButtonHandler</code> (an <code>ActionListener</code> for the five action
+buttons).</p>
+
+<h2 class="section">6. GUI design</h2>
+<p>The main window uses a <code>CardLayout</code> to switch between the welcome screen and the
+game. The game area is a <code>JTabbedPane</code> with <em>Table</em>, <em>Players</em>,
+<em>Game log</em> and <em>Rules</em> tabs. Only layout managers are used (BorderLayout,
+BoxLayout, FlowLayout, GridBagLayout, CardLayout); there is no null layout anywhere. Every
+large area scrolls. Cards are custom-painted <code>JComponent</code>s. Affordable market cards
+have a green border, and buttons are enabled only when the action is legal in the current phase.
+The status bar and a hint line always say what to do next.</p>
+<figure><img src="../screenshots/02-table.png" alt="Main table" style="max-height:120mm">
+<figcaption>Figure 3 — Table tab: phase header, market and metropolis supply, each player's
+tableau (stacks show City on Settlement), actions, details, and the private hand.</figcaption></figure>
+<div class="two">
+  <figure><img src="../screenshots/03-players.png" alt="Players tab"><figcaption>Figure 4 — Players tab: a <code>JTable</code> with <code>TableRowSorter</code>, filter and details.</figcaption></figure>
+  <figure><img src="../screenshots/06-handover.png" alt="Handover"><figcaption>Figure 5 — Hot-seat handover: the hand stays hidden until the next human confirms.</figcaption></figure>
+</div>
+<p><strong>Validation feedback and canceled actions.</strong> Every dialog validates while the
+user types and explains <em>why</em> an action is not possible, instead of failing after a click.
+Clicking <em>Build</em> or <em>Details</em> with nothing selected gives a specific "No card
+selected" or "No player selected" error. Replacing or closing a game with unsaved changes asks
+<em>Save / Don't save / Cancel</em>, and <em>Cancel</em> really cancels.</p>
+<div class="two">
+  <figure><img src="../screenshots/07-setup-validation.png" alt="Setup validation"><figcaption>Figure 6 — Setup errors are listed together; the game does not start.</figcaption></figure>
+  <figure><img src="../screenshots/08-build-exchange.png" alt="Build dialog with exchange"><figcaption>Figure 7 — Build dialog: the road exchange pays for the missing Grain.</figcaption></figure>
+  <figure><img src="../screenshots/10-trade-invalid.png" alt="Invalid trade"><figcaption>Figure 8 — The trade dialog refuses the same resource on both sides.</figcaption></figure>
+  <figure><img src="../screenshots/14-result-screen.png" alt="Result screen"><figcaption>Figure 9 — Result screen with standings and restart options.</figcaption></figure>
+</div>
+<p><strong>Sorted tables act on the right object.</strong> The players table can be sorted and
+filtered, so a view row is converted with <code>table.convertRowIndexToModel(row)</code> before
+the player is looked up. The GUI test <code>g05</code> filters to computers, sorts by name and
+checks that the details belong to the selected player.</p>
+<p><strong>Threading.</strong> All Swing calls run on the EDT. Saving takes a JSON snapshot on the
+EDT and writes it in a <code>SwingWorker</code>; loading reads and validates in the worker and
+installs the new game on the EDT. While a worker runs, the save commands and all game actions
+are disabled.</p>
+
+<h2 class="section">7. Important business rules</h2>
+<table>
+  <tr><th style="width:23%">Rule</th><th>Implementation</th></tr>
+  <tr><td>Costs and points</td><td>Road = Brick + Wood (0 VP). Settlement = Brick + Wood + Wool + Grain (1 VP, reveals an event). City = 2 Grain + 3 Ore on a visible Settlement (2 VP, +1 production). Metropolis = 3 Wool + Ore on a visible City (3 VP; side A +2 production, side B +1 and a power). Knight = Wool + Grain + Ore (+1 hand limit).</td></tr>
+  <tr><td>Turn structure</td><td>Production (once), then trade (once) and builds (any number), then end of turn. The engine refuses actions in the wrong phase.</td></tr>
+  <tr><td>Road exchange</td><td>Once per turn, only while paying for a building, and only for a resource that is missing from that cost. Rate 4:1 / 3:1 / 2:1 / 1:1 with 1 / 2 / 3 / 4+ roads.</td></tr>
+  <tr><td>Market</td><td>Five open cards, refilled after a build (after the event of a Settlement). If all five are identical they are shuffled back and replaced.</td></tr>
+  <tr><td>Events</td><td>Robber: hand above 7 + knights → discard half, rounded down. Charity: the leader(s) give one card to a lower player (nothing if everyone is tied). Abundance: players without a special card draw 2. Harvest Festival: 1 card per visible Settlement. New Year: everyone draws 1, then all events are reshuffled.</td></tr>
+  <tr><td>Special cards</td><td>Longest Road needs ≥3 roads, Largest Army ≥2 knights; each is worth +2 VP. Another player takes a card only with strictly more. Side-B Toll Gate and Citadel win ties.</td></tr>
+  <tr><td>Victory</td><td>7 VP on one's own turn, checked after every build and at the start of a turn.</td></tr>
+  <tr><td>3 players</td><td>One unmarked starting Settlement and one starting Road go back to the box.</td></tr>
+</table>
+<p><strong>Atomic validation.</strong> Every change is first fully checked by a <em>preview</em>
+that changes nothing. Only then is it applied:</p>
+<pre><code>public BuildPlan build(BuildRequest request) throws GameRuleException {
+    BuildPlan plan = previewBuild(request);          // throws with a specific message; no change
+    // --- everything validated: apply ---
+    player.removeResources(plan.discarded()) ...; card.placeInto(tableau, plan.targetSiteId());
+    card.onBuilt(this, player);  updateAwards();  MarketRules.refill(...);  checkVictory();
+}</code></pre>
+<p>Tests prove the "nothing changed" property by comparing a full JSON snapshot of the state
+before and after each rejected action. <code>StateValidator</code> checks the global invariants:
+every card exists exactly once, stacks are legal, award holders are entitled to their cards,
+and phase and winner are consistent.</p>
+<p><strong>Interpretations</strong> (also listed in the Rules tab, "Interpretations and limits"):
+the players negotiate trades out loud and the active player enters the agreed exchange, which
+the partner accepts or declines on screen; a declined offer does not use up the turn's trade;
+the road exchange must pay for a resource that is part of the cost and that the player does not
+have enough of; computer players never start trades and accept offers that do not cost them cards,
+unless the proposer already has 6 or more points; if no resource cards are left anywhere, players
+simply draw fewer cards.</p>
+
+<h2 class="section">8. Persistence</h2>
+<p>Games are stored as UTF-8 JSON (format <code>hearthland-save</code>, version 1), documented in
+<code>docs/save-format.md</code>. No library is needed: <code>Json</code> is a strict RFC 8259
+reader and writer. Every physical card is saved by its unique id (e.g. <code>R-ORE-07</code>,
+<code>B-CITY-02</code>, <code>M-3</code>), so the loader can rebuild exactly the same card
+objects and detect duplicates or missing cards.</p>
+<pre><code>"players": [ { "id": "P2", "name": "Çağrı", "kind": "HUMAN",
+               "hand": ["R-WOOD-06", "R-ORE-09"], "roads": ["S-ROAD-2", "B-ROAD-02"],
+               "sites": [["S-SETTLEMENT-2"], ["B-SETTLEMENT-11", "B-CITY-03"]], "knights": [] } ]</code></pre>
+<ul>
+  <li><strong>Unicode and special characters:</strong> non-ASCII text such as Turkish letters and
+  emoji is written as UTF-8; <code>"</code>, <code>\</code> and control characters are escaped;
+  surrogate pairs and <code>\uXXXX</code> escapes are read correctly. A UTF-8 byte-order mark is
+  ignored, and invalid UTF-8 is reported.</li>
+  <li><strong>First use:</strong> no file is needed. The default folder <code>~/Hearthland/saves</code>
+  is created on the first save.</li>
+  <li><strong>Validation before replacement:</strong> loading is a pure function (file → validated
+  <code>GameState</code>). It checks syntax (with line and column), header and version, types, the
+  card inventory and finally <code>StateValidator</code>. The running game is replaced only if
+  every check passes; otherwise the error names the problem and says "The current game was not
+  changed."</li>
+  <li><strong>Safe writing:</strong> the file is written to a temporary file in the same folder,
+  read back and decoded, then moved atomically over the target. A failure leaves the previous
+  save untouched (test <code>failedSaveKeepsThePreviousFile</code>).</li>
+  <li><strong>Unsaved changes:</strong> a dirty flag (title ends with <code>*</code>) triggers
+  <em>Save / Don't save / Cancel</em> before New, Open, Exit or a restart.</li>
+</ul>
+<p>The folder <code>sample-data/malformed/</code> contains eight invalid files: empty, not UTF-8,
+truncated, wrong format, unsupported version, duplicate card, missing card and unknown player.
+Each one produces its own message.</p>
+
+<h2 class="section">9. Testing</h2>
+<p>The code base has 83 production classes (≈7,350 lines) and 22 test classes (≈2,250 lines),
+with <strong>74 automated JUnit 5 tests</strong>. Run them with <code>mvn test</code>;
+with <code>-Dheadless=true</code> the GUI workflow tests are skipped. The final run on 2026-12-12
+gave <code>Tests run: 74, Failures: 0, Errors: 0, Skipped: 0</code>. The raw output is in
+<code>docs/test-results/</code>.</p>
+<table>
+  <tr><th style="width:26%">Group</th><th style="width:9%">Tests</th><th>What is covered</th></tr>
+  <tr><td>Model</td><td>11</td><td>Overridden behaviour of every <code>BuildingCard</code> subclass and of both <code>BuildRule</code> implementations, metropolis powers, the card composition, <code>ResourceBundle</code> arithmetic, player name validation, all-or-nothing removal.</td></tr>
+  <tr><td>Rules (logic)</td><td>36</td><td>Setup, phases, production, every building and its placement rule, the exchange (parameterized over 5 road counts), trades, all five events, awards and tiebreaks, the market, victory.</td></tr>
+  <tr><td>Simulation</td><td>1 (60 games)</td><td>60 seeded computer-only games (3/4 players, sides A/B). <code>StateValidator</code> runs after <em>every</em> action; every game ends with a legal winner.</td></tr>
+  <tr><td>Persistence</td><td>10</td><td>Round trip, Unicode, BOM, missing/empty/non-UTF-8 files, 10 kinds of malformed or inconsistent content, failed save keeps the old file.</td></tr>
+  <tr><td>GUI workflows</td><td>15</td><td>Real Swing components on the EDT: buttons, dialogs, the sorted and filtered JTable, save/reload, malformed file, unsaved-changes choices, bot turns, hot-seat handover, result screen and restart.</td></tr>
+  <tr><td>Painting</td><td>1</td><td>Cards never paint outside the clip of their container (regression test for a bug found while testing; see below).</td></tr>
+</table>
+<p>Appendix A lists 58 documented cases with input, expected result, actual result and status,
+plus three manual checks. They cover normal behaviour, boundary conditions (e.g. a hand of
+exactly 7 or 9 cards, 2 vs. 3 roads, a tie vs. strictly more) and invalid inputs.</p>
+<p><strong>A defect found by testing.</strong> While checking the window at its minimum size, we
+saw cards painting over the action panel. The cause was <code>g.setClip(null)</code> in
+<code>CardPainter</code>, which removed the clip of the enclosing scroll pane. The fix intersects
+with the existing clip and restores it afterwards. <code>CardPainterTest</code> fails on the old
+code and passes on the new code.</p>
+<figure><img src="../screenshots/12-minimum-size.png" alt="Minimum size" style="max-height:80mm">
+<figcaption>Figure 10 — The table at the minimum window size (1000×700) after the fix: the board scrolls and nothing overlaps.</figcaption></figure>
+
+<h2 class="section">10. Design evaluation</h2>
+<p><strong>Exercise:</strong> add a new event card, <em>Market Day</em> ("every player with
+fewer than 3 resource cards draws 1"), through the existing <code>EventEffect</code>
+abstraction, then rerun the tests. The exercise was done on a copy of the project, so the
+submitted game stays faithful to the printed rules. The complete patch and all test outputs are
+in <code>docs/design-evaluation/</code>.</p>
+<p><strong>Prediction:</strong> one new class and one line in <code>CardFactory</code>, with no
+change to the engine, persistence or GUI. <strong>Result:</strong></p>
+<table>
+  <tr><th style="width:30%">Step</th><th>Evidence</th></tr>
+  <tr><td>Production change only</td><td>New <code>MarketDayEffect implements EventEffect</code> plus <code>events.add(new EventCard("E-MARKETDAY", new MarketDayEffect()))</code>. No other production class changed.</td></tr>
+  <tr><td>Rerun, original tests</td><td>74 tests, <strong>3 failures</strong>, all <code>expected &lt;7&gt; but was &lt;8&gt;</code>. One was correct (the test of the printed composition). Two were <em>brittle</em>: they wrote "7" where they meant "all event cards".</td></tr>
+  <tr><td>Improvement adopted</td><td>The two brittle tests now derive the count from <code>CardFactory</code>. With the final suite, the same change causes <strong>exactly one</strong> failure: the composition test.</td></tr>
+  <tr><td>Variant completed</td><td>New test (boundary: exactly 3 cards → nothing; repeated resolution), composition test updated to 115 cards → <strong>75 tests, 0 failures</strong>. The 60-game simulation also ran with the new card in the deck.</td></tr>
+  <tr><td>Consequence found</td><td>A version-1 save is refused with "missing cards: [E-MARKETDAY]". This is correct, but a real release would need to raise the save-format version and migrate old files.</td></tr>
+</table>
+<p><strong>Conclusion.</strong> Classes changed: <code>MarketDayEffect</code> (new),
+<code>CardFactory</code> (+1 line), and the tests. Unchanged: <code>GameEngine</code>,
+<code>GameState</code>, <code>EventCard</code>, all persistence classes and all GUI classes,
+because they depend only on the abstractions. The exercise also exposed weaknesses: two brittle
+tests (now fixed) and the coupling between the card set and the save format.</p>
+
+<h2 class="section">11. Limitations</h2>
+<ul>
+  <li>Multiplayer is hot-seat on one computer only; there is no network play.</li>
+  <li>Hidden information relies on the players' discipline during another human's turn, and save
+  files store all hands in plain text.</li>
+  <li>Computer players use simple heuristics: they score affordable builds, use the exchange,
+  accept trades that do not harm them, and never start trades themselves.</li>
+  <li>A few rule details are interpretations (see §7). The physical rule-summary cards are
+  replaced by the Rules tab.</li>
+  <li>The interface is English only and needs a window of at least 1000×700 pixels.</li>
+  <li>The save format pins the card set; changing the cards requires a version bump (§10).</li>
+</ul>
+
+<h2>12. Individual contributions</h2>
+<p>Both students worked on implementation, testing and documentation. The planned allocation is
+below; commit references and review notes are recorded in <code>docs/contributions.md</code>.</p>
+<table>
+  <tr><th>Area</th><th style="width:16%">Main</th><th style="width:16%">Reviewer</th></tr>
+  <tr><td>Rules analysis, domain model, game engine, main window and table GUI, UML, design evaluation</td><td>Onur Alp Sabuncu</td><td>Çağrı Oyar</td></tr>
+  <tr><td>Setup and card set, events, metropolis powers, awards, market, computer players, persistence, players table, test appendix, sample data</td><td>Çağrı Oyar</td><td>Onur Alp Sabuncu</td></tr>
+  <tr><td>Report, README, AI statement, video</td><td>Both</td><td>Both</td></tr>
+</table>
+
+<h2>13. AI-use statement</h2>
+<p>We used <strong>Claude Code</strong> (Anthropic) to read the requirements and the scanned
+rulebook, design the class structure, and generate drafts of the source code, tests,
+documentation, sample data and UML. We also used it to run the build and debug. We checked
+the output against the rulebook and with 74 automated tests, rendered and inspected every
+screen, and verified the documentation against the code. Examples of AI output that was
+corrected: a wrong card count (118 instead of 114), a <code>NullPointerException</code> from an
+accessibility call, the clipping bug described in §9, a test that skipped the award update, and
+owner-only file permissions on saves. The full statement, including the students' own
+examples, is in <code>docs/ai-use-statement.md</code>.</p>
+<p class="small">Sources: the Turkish rulebook of the CATAN card game (Kosmos, 2026); the rules
+summary at geekyhobbies.com/catan-on-the-road-rules; Kosmos product page for the CATAN card
+game.</p>
+
+<section class="appendix landscape">
+<h2>Appendix A — Test-case table</h2>
+<p class="small">Generated from <code>docs/test-cases.md</code>. Environment: OpenJDK 21, Maven 3.10, JUnit 5.11.4, macOS. Every automated case passed in the final run (74/74).</p>
+<h3>A. Core rules and model (JUnit, <code>model</code> + <code>logic</code>)</h3>
+<table><tr><th>ID</th><th>Test (class › method)</th><th>Input / steps</th><th>Expected result</th><th>Actual result</th><th>Status</th></tr>
+<tr><td>C01</td><td>GameSetupTest › fourPlayerSetupFollowsTheRules</td><td>New 4-player game, seed 3</td><td>Each player: 2 resources, 1 road, 1 settlement, 1 VP. Deck 53, market 5, building deck 29, 4 metropolises, 7 events, empty box. The player holding <code>S-SETTLEMENT-1</code> starts.</td><td>All values as expected; StateValidator reports no problems</td><td>Pass</td></tr>
+<tr><td>C02</td><td>GameSetupTest › recommendedFirstMarketAndThreePlayerBox</td><td>New 3-player game with the recommended first market</td><td>Market = 2 Settlement, Knight, Road, City. Box = 1 unmarked starting settlement + 1 starting road.</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C03</td><td>GameSetupTest › setupValidationReportsEveryProblem</td><td>Names "Ada", " ada ", "" with all players computer; separately, only 2 players</td><td>One call lists *every* error: duplicate name, empty name, no human player. 2 players → "3 or 4 players", and the factory refuses to create the game.</td><td>All messages present; <code>IllegalArgumentException</code> thrown</td><td>Pass</td></tr>
+<tr><td>C04</td><td>GameSetupTest › sameSeedGivesTheSameGame</td><td>Two games, seed 123</td><td>Identical state snapshots (reproducible games for demos)</td><td>Snapshots equal</td><td>Pass</td></tr>
+<tr><td>C05</td><td>ProductionAndTurnTest › phaseOrderIsEnforced</td><td>End the turn / build before production; produce twice</td><td>All three are rejected with nothing changed. A legal end of turn passes play clockwise, increments the turn and resets the once-per-turn flags.</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C06</td><td>ProductionAndTurnTest › activePlayerDrawsBonusForCitiesAndMetropolisesOthersDrawOne</td><td>Active player owns a City and a side-A Metropolis</td><td>Active player draws 1 + 1 + 2 = 4; every other player draws 1</td><td>4 and 1</td><td>Pass</td></tr>
+<tr><td>C07</td><td>ProductionAndTurnTest › sideBMetropolisGivesOneExtra</td><td>Side-B Metropolis</td><td>Active player draws 1 + 1 = 2</td><td>2</td><td>Pass</td></tr>
+<tr><td>C08</td><td>ProductionAndTurnTest › emptyResourceDeckIsRefilledFromTheDiscardPile</td><td>Resource deck empty, 2 cards in the discard pile</td><td>Discard pile reshuffled into the deck. If cards still run out, this is logged and the state stays valid.</td><td>Both log lines present; state valid</td><td>Pass</td></tr>
+<tr><td>C09</td><td>BuildTest › buildingASettlementPaysRevealsAnEventAndRefillsTheMarket</td><td>Exact Settlement cost, Settlement in the market</td><td>Settlement placed (2 VP). 4 cards go to the discard pile. An event is revealed, then the market refills to 5.</td><td>As expected; state valid</td><td>Pass</td></tr>
+<tr><td>C10</td><td>BuildTest › insufficientResourcesAreRejectedWithoutChangingAnything</td><td>City with 2 Grain + 2 Ore</td><td>Error "Missing: 1 Ore"; state snapshot unchanged</td><td>Message matched; snapshot identical</td><td>Pass</td></tr>
+<tr><td>C11</td><td>BuildTest › cityNeedsAVisibleSettlementAndCoversIt</td><td>Build a City, then a second City with no visible Settlement left</td><td>First City covers the settlement (1 VP → 2 VP). Second City rejected: "no visible Settlement".</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C12</td><td>BuildTest › metropolisNeedsACityAndSupplyIsSeparateFromTheMarket</td><td>Metropolis without a City, then with one</td><td>Rejected first; then built (3 VP). Supply 4 → 3 while the market keeps 5 cards.</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C13</td><td>BuildTest › roadExchangeRateDependsOnRoads (×5, parameterized)</td><td>1, 2, 3, 4 and 6 roads; Knight paid with Brick instead of the missing Grain</td><td>Rate 4:1, 3:1, 2:1, 1:1, 1:1. Hand empty afterwards; exchange marked as used.</td><td>All 5 invocations pass</td><td>Pass</td></tr>
+<tr><td>C14</td><td>BuildTest › roadExchangeIsLimitedAndValidated</td><td>Too few cards; same type; a type you already have enough of; a type not in the cost; a second exchange in one turn</td><td>Each is rejected with a specific message ("needs 4 identical", "already have enough", "once per turn"). State unchanged by the rejections.</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C15</td><td>BuildTest › reachingSevenPointsOnYourTurnWinsAndStopsTheGame</td><td>Player at 6 VP builds a Settlement</td><td>Phase GAME_OVER, winner set; ending the turn is refused</td><td>As expected; state valid</td><td>Pass</td></tr>
+<tr><td>C16</td><td>BuildTest › cardNotInMarketIsRejected</td><td>Build the hidden top card of the building deck</td><td>"not available"</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C17</td><td>BuildTest › sideBMetropolisIsChosenAndItsPowerResolvesWhenBuilt</td><td>Side B, 2 knights, build Barracks</td><td>Draws 1 card per knight (2). VP = 3 + 2 (Largest Army).</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C18</td><td>AwardTest › longestRoadNeedsThreeRoadsAndMovesOnlyForMore</td><td>2 roads, then 3; a rival ties, then exceeds</td><td>No holder at 2 roads; card at 3 (+2 VP). A tie keeps the holder; strictly more takes the card.</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C19</td><td>AwardTest › largestArmyNeedsTwoKnights</td><td>1 knight, then 2</td><td>Card awarded at 2 knights; hand limit 7 + 2 = 9</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C20</td><td>AwardTest › sideBTiebreakMetropolisesWinTies</td><td>Two players tied on roads and knights; one builds Toll Gate</td><td>Toll Gate wins the Longest Road tie only; Largest Army stays with its holder</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C21</td><td>EventEffectTest › robberUsesSevenPlusKnightsAndHalvesRoundingDown</td><td>Hands of 9 (with 2 knights), 7, and 9 (no knights); then 10 with 2 knights</td><td>Limit 9 → safe; 7 → safe; 9 → discard 4; 10 over limit 9 → discard 5 (the rulebook example)</td><td>9 / 7 / 5 / 5 cards left</td><td>Pass</td></tr>
+<tr><td>C22</td><td>EventEffectTest › invalidDiscardChoiceFallsBackToAutomaticChoice</td><td>Agent returns cards it does not own</td><td>Engine falls back to an automatic legal choice and logs it</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C23</td><td>EventEffectTest › charityTopPlayersGiveToLowerPlayers / charityDoesNothingWhenEveryoneIsTied</td><td>One leader vs. all players tied</td><td>Leader gives 1 chosen card to a chosen lower player; when all are tied nobody is asked</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C24</td><td>EventEffectTest › abundanceSkipsHoldersOfSpecialCards</td><td>P1 holds Largest Army</td><td>P1 draws 0, others draw 2</td><td>0 / 2 / 2</td><td>Pass</td></tr>
+<tr><td>C25</td><td>EventEffectTest › harvestFestivalCountsOnlyVisibleSettlements</td><td>P1 has 3 visible settlements; P2's only settlement is covered by a City</td><td>3 / 0 / 1 cards</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C26</td><td>EventEffectTest › newYearGivesOneCardAndReshufflesAllEvents</td><td>2 events in the discard pile</td><td>Everyone draws 1; event deck back to 7, discard pile 0</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C27</td><td>TradeTest › acceptedTradeMovesCardsAndPartnerDrawsOne</td><td>3 Wool for 1 Ore, accepted</td><td>Cards move; partner draws 1 extra; a second trade in the same turn is refused ("only once per turn")</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C28</td><td>TradeTest › declinedTradeDoesNotUseUpTheTurnsTrade</td><td>Partner declines</td><td>Trade not used up; only the log changes</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C29</td><td>TradeTest › invalidOffersAreRejected</td><td>Trade with self, a gift, the same type on both sides, cards not owned, unknown partner, partner lacks cards</td><td>Every offer rejected and nothing changed; the partner is asked only about valid offers</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C30</td><td>MarketRulesTest › fiveIdenticalCardsAreShuffledBack / marketShrinksWhenTheBuildingDeckIsUsedUp</td><td>5 Roads in the market; empty building deck</td><td>5 identical cards are reshuffled into the deck and replaced (logged once). The market shrinks to 4 when the deck is empty and refills later.</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C31</td><td>PlayerTest (3 tests)</td><td>Names "  Çağrı Öz ", blank, 21 characters, "tab\there", id P9, 20 code points with an emoji; external <code>getHand().add</code>; removing Wool+Grain when only Wool+Ore are owned</td><td>Name trimmed / rejected / emoji name accepted; the hand and tableau lists are read-only from outside; a failed removal removes nothing</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C32</td><td>PolymorphismTest (5 tests)</td><td>Call methods through <code>Card</code>, <code>BuildingCard</code>, <code>BuildRule</code> and <code>MetropolisPower</code> references</td><td>Each subclass overrides its behaviour (VP, bonuses, placement rule, power); the card set has the printed composition (114 playable cards)</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C33</td><td>ResourceBundleTest (3 tests)</td><td>Bundle arithmetic, negative counts, printed costs</td><td>Immutable arithmetic is correct; negative counts are rejected; costs match the rulebook</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>C34</td><td>FullGameSimulationTest › manyComputerGamesFinishWithAWinnerAndKeepAllInvariants</td><td>60 seeded bot-only games (3/4 players, sides A/B)</td><td>Every game ends with the active player at ≥ 7 VP; StateValidator finds no problem after <strong>every</strong> action</td><td>60/60 games valid</td><td>Pass</td></tr>
+</table>
+<h3>B. Persistence (JUnit, <code>persistence</code>)</h3>
+<table><tr><th>ID</th><th>Test</th><th>Input / steps</th><th>Expected result</th><th>Actual result</th><th>Status</th></tr>
+<tr><td>P01</td><td>GameFileStoreTest › saveAndLoadRestoresTheCompleteGame</td><td>Save a mid-game state (side B), then load it</td><td>Loaded snapshot identical; no temporary file left behind</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>P02</td><td>GameFileStoreTest › unicodeNamesSurviveSaving</td><td>Names <code>Çağrı &quot;Ç&quot;</code>, <code>Onur 🎲</code>, <code>Ünal\Öz</code>; file name <code>ünicode.json</code></td><td>Names survive exactly</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>P03</td><td>GameFileStoreTest › utf8ByteOrderMarkIsAccepted</td><td>Valid save prefixed with a UTF-8 BOM</td><td>Loads normally</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>P04</td><td>GameFileStoreTest › missingEmptyAndNonUtf8FilesAreReported</td><td>Missing file, empty file, Latin-1 bytes</td><td>"does not exist", "is empty", "not valid UTF-8"</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>P05</td><td>GameFileStoreTest › malformedAndInconsistentSavesAreRejected</td><td>Truncated JSON; other <code>format</code>; version 2; duplicate card; missing card; unknown card <code>R-GOLD-01</code>; unknown phase value; unknown active player; turn number −3; <code>tradeUsed: &quot;yes&quot;</code></td><td>Each rejected with its own message ("Malformed JSON", "not a Hearthland save", "Unsupported save file version 2", "more than once", "missing cards", "Unknown card id", "Unsupported value", "Unknown player", "out of range", "true/false")</td><td>All 10 messages matched</td><td>Pass</td></tr>
+<tr><td>P06</td><td>GameFileStoreTest › inconsistentAwardIsRejected / illegalBuildingStackIsRejected</td><td>Award held without the threshold; Metropolis directly on a Settlement</td><td>"holds Longest Road without 3 roads"; stack rejected</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>P07</td><td>GameFileStoreTest › failedSaveKeepsThePreviousFile</td><td>Save into a path below a plain file; then overwrite a valid save while its folder is read-only</td><td>Both throw <code>IOException</code>; the previous file is unchanged and still loads</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>P08</td><td>JsonTest (2 tests)</td><td>Quotes, backslash, Turkish letters, emoji, <code>\n \t \u0001</code>, <code>\ud83d\ude00</code>; malformed documents (missing value, duplicate key, trailing text, unterminated string, 1.5, 01, empty, 100-deep nesting)</td><td>Exact round trip with non-ASCII written as UTF-8; every malformed document rejected, with the line number reported</td><td>As expected</td><td>Pass</td></tr>
+</table>
+<h3>C. GUI workflows (JUnit driving real Swing components, <code>gui.GuiWorkflowTest</code>)</h3>
+<table><tr><th>ID</th><th>Test</th><th>Input / steps</th><th>Expected result</th><th>Actual result</th><th>Status</th></tr>
+<tr><td>G01</td><td>g01_newGameShowsTheTableAndOnlyProductionIsEnabled</td><td>Start a new game; click <strong>Produce</strong></td><td>Before production only Produce is enabled. Afterwards: phase ACTION, Build enabled, Produce disabled, status "Resources produced."</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G02</td><td>g02_buildWithoutSelectionShowsAnError</td><td>Click <strong>Build</strong> with no card selected</td><td>Error "No card selected: Select a card in the market (or the metropolis supply) first."</td><td>Exact message</td><td>Pass</td></tr>
+<tr><td>G03</td><td>g03_successfulBuildUpdatesEveryView</td><td>Build a Settlement</td><td>VP 2; status "Built a Settlement…"; the scoreboard row updates; game marked dirty; title ends with <code>*</code></td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G04</td><td>g04_rejectedBuildShowsSpecificErrorAndChangesNothing</td><td>Second City with no visible Settlement</td><td>"Not allowed: A City must be built on top of a visible Settlement…"; state unchanged</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G05</td><td>g05_sortedAndFilteredTableActsOnTheRightPlayer</td><td>Filter "Computers", sort by name, select row 3, click <strong>Details</strong></td><td>The selected model object is the right player (<code>convertRowIndexToModel</code>); details show "Deniz (Computer)"</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G06</td><td>g06_detailsWithoutSelectionShowsAnError</td><td>Click <strong>Details</strong> with no row selected</td><td>"No player selected: Select a player in the table first."</td><td>Exact message</td><td>Pass</td></tr>
+<tr><td>G07</td><td>g07_saveAndReloadRestoresTheGame</td><td>Save As (background SwingWorker), change the game, then Open</td><td>File exists; game clean after saving and dirty after the change; loaded state equals the saved one; status "Loaded demo.json."</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G08</td><td>g08_malformedFileIsReportedAndCurrentGameIsKept</td><td>Open a truncated JSON file</td><td>Error "Could not open saved game: Malformed JSON … The current game was not changed."; same session object; state unchanged</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G09</td><td>g09_unsavedChangesCanBeCancelledDiscardedOrSaved</td><td>Dirty game: answer Cancel, then Discard, then Save</td><td>Cancel → the action does not run. Discard → it runs. Save → the file is written first, then the action runs.</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G10</td><td>g10_computerPlayersTakeTheirTurnsAutomatically</td><td>Human ends the turn</td><td>3 computer turns play automatically (Swing Timer) and control returns to the human</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G11</td><td>g11_hotSeatHidesTheHandUntilTheNextHumanConfirms</td><td>2 humans + 1 bot</td><td>Handover screen shown and actions disabled until <strong>Reveal</strong>; after the turn ends the next human's handover screen appears</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G12</td><td>g12_setupFormValidatesNamesAndNumbers</td><td>Blank name, duplicate name, seed "12x"; then valid input</td><td>All errors listed in one message; then a valid setup (3 players, seed 2026, side B)</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G13</td><td>g13_buildDialogPreviewsLegalityIncludingTheRoadExchange</td><td>City with 1 Grain short; tick the exchange Wool → Grain</td><td>Status "Missing: 1 Grain" and Build disabled; with the exchange, Build is enabled; building gives 2 VP and clears the selection</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G14</td><td>g14_tradeDialogRejectsInvalidOffers</td><td>Empty offer; Wool on both sides; then Wool → Ore</td><td>Offer button disabled with an explanation ("both sides"); enabled for the valid offer</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G15</td><td>g15_resultScreenShowsStandingsAndPlayAgainRestarts</td><td>Player at 6 VP builds a Settlement; on the result screen choose <strong>Play again</strong>, then <strong>Don't save</strong></td><td>Result screen text "&lt;name&gt; wins after … turns" with "1. &lt;name&gt; — 7 VP"; action buttons disabled; a new game starts with the same players and metropolis side</td><td>As expected</td><td>Pass</td></tr>
+<tr><td>G16</td><td>CardPainterTest › cardPaintingRespectsTheClipOfTheEnclosingComponent (headless)</td><td>Paint a 128 px card into an image whose clip is only 60 px wide</td><td>Card painted inside the clip; <strong>no</strong> pixel changed outside it</td><td>As expected (the test failed against the old code, see M03)</td><td>Pass</td></tr>
+</table>
+<h3>D. Manual checks (performed when preparing the submission)</h3>
+<table><tr><th>ID</th><th>Check</th><th>Expected</th><th>Actual</th><th>Status</th></tr>
+<tr><td>M01</td><td><code>java -jar target/hearthland.jar</code></td><td>Welcome screen appears; no console errors</td><td>Welcome screen shown (see <code>screenshots/01-welcome.png</code>)</td><td>Pass</td></tr>
+<tr><td>M02</td><td>Open each file in <code>sample-data/</code></td><td>The 5 valid files load; each of the 8 files in <code>malformed/</code> shows its specific message (listed in the README)</td><td>Verified by <code>SampleDataGenerator</code>, which loads every file and prints the message</td><td>Pass</td></tr>
+<tr><td>M03</td><td>Show the table at the minimum window size 1000×700</td><td>Layout managers reflow; the board scrolls; nothing paints over neighbouring panels</td><td><strong>First attempt failed:</strong> card faces painted over the action panel and the hand bar, because <code>CardPainter</code> reset the clip with <code>setClip(null)</code>. Fixed by intersecting with and then restoring the parent clip; regression test G16 added. Re-checked: <code>screenshots/12-minimum-size.png</code></td><td>Pass (after fix)</td></tr>
+</table>
+<p><strong>Total:</strong> 34 core + 8 persistence + 16 GUI documented cases, covering all 74 JUnit test executions, plus 3 manual checks.</p>
+</section>
+
+<section class="landscape">
+<h2>Appendix B — Full class diagram</h2>
+<figure><img src="../uml/class-diagram.png" alt="Full class diagram" style="max-height:160mm">
+<figcaption>Figure 11 — All packages, with the main classes and relationships. The SVG version (<code>docs/uml/class-diagram.svg</code>) can be zoomed without loss.</figcaption></figure>
+</section>
+
+</body>
+</html>
