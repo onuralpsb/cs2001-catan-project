@@ -1,14 +1,14 @@
-diff --git a/src/main/java/edu/cs2001/hearthland/logic/CardFactory.java b/src/main/java/edu/cs2001/hearthland/logic/CardFactory.java
---- a/src/main/java/edu/cs2001/hearthland/logic/CardFactory.java
-+++ b/src/main/java/edu/cs2001/hearthland/logic/CardFactory.java
+diff --git a/src/main/java/edu/cs2001/catan/logic/CardFactory.java b/src/main/java/edu/cs2001/catan/logic/CardFactory.java
+--- a/src/main/java/edu/cs2001/catan/logic/CardFactory.java
++++ b/src/main/java/edu/cs2001/catan/logic/CardFactory.java
 @@ -3,6 +3,7 @@
- import edu.cs2001.hearthland.logic.effects.AbundanceEffect;
- import edu.cs2001.hearthland.logic.effects.CharityEffect;
- import edu.cs2001.hearthland.logic.effects.HarvestFestivalEffect;
-+import edu.cs2001.hearthland.logic.effects.MarketDayEffect;
- import edu.cs2001.hearthland.logic.effects.NewYearEffect;
- import edu.cs2001.hearthland.logic.effects.RobberEffect;
- import edu.cs2001.hearthland.logic.powers.ArmyTiebreakPower;
+ import edu.cs2001.catan.logic.effects.AbundanceEffect;
+ import edu.cs2001.catan.logic.effects.CharityEffect;
+ import edu.cs2001.catan.logic.effects.HarvestFestivalEffect;
++import edu.cs2001.catan.logic.effects.MarketDayEffect;
+ import edu.cs2001.catan.logic.effects.NewYearEffect;
+ import edu.cs2001.catan.logic.effects.RobberEffect;
+ import edu.cs2001.catan.logic.powers.ArmyTiebreakPower;
 @@ -126,6 +127,7 @@
          events.add(new EventCard("E-ABUNDANCE", new AbundanceEffect()));
          events.add(new EventCard("E-HARVEST", new HarvestFestivalEffect()));
@@ -17,16 +17,16 @@ diff --git a/src/main/java/edu/cs2001/hearthland/logic/CardFactory.java b/src/ma
  
          return new CardSet(List.copyOf(resources), List.copyOf(startSettlements), List.copyOf(startRoads),
                  List.copyOf(buildings), List.copyOf(metropolises), List.copyOf(events));
-diff --git a/src/main/java/edu/cs2001/hearthland/logic/effects/MarketDayEffect.java b/src/main/java/edu/cs2001/hearthland/logic/effects/MarketDayEffect.java
+diff --git a/src/main/java/edu/cs2001/catan/logic/effects/MarketDayEffect.java b/src/main/java/edu/cs2001/catan/logic/effects/MarketDayEffect.java
 new file mode 100644
 --- /dev/null
-+++ b/src/main/java/edu/cs2001/hearthland/logic/effects/MarketDayEffect.java
++++ b/src/main/java/edu/cs2001/catan/logic/effects/MarketDayEffect.java
 @@ -0,0 +1,39 @@
-+package edu.cs2001.hearthland.logic.effects;
++package edu.cs2001.catan.logic.effects;
 +
-+import edu.cs2001.hearthland.model.EventEffect;
-+import edu.cs2001.hearthland.model.GameContext;
-+import edu.cs2001.hearthland.model.Player;
++import edu.cs2001.catan.model.EventEffect;
++import edu.cs2001.catan.model.GameContext;
++import edu.cs2001.catan.model.Player;
 +
 +/**
 + * Market Day (design-evaluation exercise, house rule): every player holding fewer than
@@ -61,17 +61,17 @@ new file mode 100644
 +        }
 +    }
 +}
-diff --git a/src/test/java/edu/cs2001/hearthland/logic/EventEffectTest.java b/src/test/java/edu/cs2001/hearthland/logic/EventEffectTest.java
---- a/src/test/java/edu/cs2001/hearthland/logic/EventEffectTest.java
-+++ b/src/test/java/edu/cs2001/hearthland/logic/EventEffectTest.java
+diff --git a/src/test/java/edu/cs2001/catan/logic/EventEffectTest.java b/src/test/java/edu/cs2001/catan/logic/EventEffectTest.java
+--- a/src/test/java/edu/cs2001/catan/logic/EventEffectTest.java
++++ b/src/test/java/edu/cs2001/catan/logic/EventEffectTest.java
 @@ -3,6 +3,7 @@
- import edu.cs2001.hearthland.logic.effects.AbundanceEffect;
- import edu.cs2001.hearthland.logic.effects.CharityEffect;
- import edu.cs2001.hearthland.logic.effects.HarvestFestivalEffect;
-+import edu.cs2001.hearthland.logic.effects.MarketDayEffect;
- import edu.cs2001.hearthland.logic.effects.NewYearEffect;
- import edu.cs2001.hearthland.logic.effects.RobberEffect;
- import edu.cs2001.hearthland.model.Award;
+ import edu.cs2001.catan.logic.effects.AbundanceEffect;
+ import edu.cs2001.catan.logic.effects.CharityEffect;
+ import edu.cs2001.catan.logic.effects.HarvestFestivalEffect;
++import edu.cs2001.catan.logic.effects.MarketDayEffect;
+ import edu.cs2001.catan.logic.effects.NewYearEffect;
+ import edu.cs2001.catan.logic.effects.RobberEffect;
+ import edu.cs2001.catan.model.Award;
 @@ -132,5 +133,18 @@
          for (Player p : s.getPlayers()) {
              assertEquals(1, p.getHandSize());
@@ -91,9 +91,9 @@ diff --git a/src/test/java/edu/cs2001/hearthland/logic/EventEffectTest.java b/sr
 +        assertEquals(List.of(3, 3, 2), List.of(p1.getHandSize(), p2.getHandSize(), p3.getHandSize()));
      }
  }
-diff --git a/src/test/java/edu/cs2001/hearthland/model/PolymorphismTest.java b/src/test/java/edu/cs2001/hearthland/model/PolymorphismTest.java
---- a/src/test/java/edu/cs2001/hearthland/model/PolymorphismTest.java
-+++ b/src/test/java/edu/cs2001/hearthland/model/PolymorphismTest.java
+diff --git a/src/test/java/edu/cs2001/catan/model/PolymorphismTest.java b/src/test/java/edu/cs2001/catan/model/PolymorphismTest.java
+--- a/src/test/java/edu/cs2001/catan/model/PolymorphismTest.java
++++ b/src/test/java/edu/cs2001/catan/model/PolymorphismTest.java
 @@ -105,9 +105,9 @@
          assertEquals(61, set.resources().size());
          assertEquals(34, set.buildingDeck().size());

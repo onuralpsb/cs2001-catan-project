@@ -1,75 +1,299 @@
 {
-  "format": "spreadsheet",
+  "format": "other-save",
   "version": 1,
-  "savedAt": "2026-12-12T09:50:40.075871Z",
-  "settings": {
-    "metropolisSide": "A"
-  },
-  "turn": {
-    "number": 1,
-    "activePlayer": "P2",
-    "phase": "PRODUCTION",
-    "tradeUsed": false,
-    "exchangeUsed": false,
-    "winner": null
+  "savedAt": "2026-12-12T12:19:25.195089Z",
+  "map": "Standard map",
+  "board": {
+    "tiles": [
+      {
+        "terrain": "QUARRY",
+        "number": 6
+      },
+      {
+        "terrain": "QUARRY",
+        "number": 4
+      },
+      {
+        "terrain": "MEADOW",
+        "number": 2
+      },
+      {
+        "terrain": "CLAY_PIT",
+        "number": 10
+      },
+      {
+        "terrain": "MEADOW",
+        "number": 9
+      },
+      {
+        "terrain": "FOREST",
+        "number": 12
+      },
+      {
+        "terrain": "MEADOW",
+        "number": 6
+      },
+      {
+        "terrain": "FOREST",
+        "number": 8
+      },
+      {
+        "terrain": "FARMLAND",
+        "number": 5
+      },
+      {
+        "terrain": "QUARRY",
+        "number": 11
+      },
+      {
+        "terrain": "FOREST",
+        "number": 11
+      },
+      {
+        "terrain": "CLAY_PIT",
+        "number": 9
+      },
+      {
+        "terrain": "MEADOW",
+        "number": 5
+      },
+      {
+        "terrain": "CLAY_PIT",
+        "number": 8
+      },
+      {
+        "terrain": "BADLANDS",
+        "number": 0
+      },
+      {
+        "terrain": "FARMLAND",
+        "number": 10
+      },
+      {
+        "terrain": "FARMLAND",
+        "number": 4
+      },
+      {
+        "terrain": "FARMLAND",
+        "number": 3
+      },
+      {
+        "terrain": "FOREST",
+        "number": 3
+      }
+    ],
+    "harbors": ["BRICK", "GENERIC", "WOOD", "GENERIC", "GENERIC", "GRAIN", "GENERIC", "WOOL", "ORE"],
+    "robber": 12
   },
   "players": [
     {
       "id": "P1",
-      "name": "Onur",
+      "name": "Ada",
       "kind": "HUMAN",
-      "hand": ["R-GRAIN-03", "R-WOOD-07"],
-      "roads": ["S-ROAD-1"],
-      "sites": [
-        ["S-SETTLEMENT-4"]
-      ],
-      "knights": []
+      "hand": {
+        "BRICK": 0,
+        "WOOD": 2,
+        "WOOL": 0,
+        "GRAIN": 0,
+        "ORE": 0
+      },
+      "developmentCards": [],
+      "playedCards": ["KN-07", "MO-01", "KN-06", "KN-08"]
     },
     {
       "id": "P2",
-      "name": "Çağrı",
+      "name": "Ben",
       "kind": "COMPUTER",
-      "hand": ["R-WOOD-10", "R-BRICK-10"],
-      "roads": ["S-ROAD-2"],
-      "sites": [
-        ["S-SETTLEMENT-1"]
-      ],
-      "knights": []
+      "hand": {
+        "BRICK": 0,
+        "WOOD": 5,
+        "WOOL": 4,
+        "GRAIN": 0,
+        "ORE": 0
+      },
+      "developmentCards": [],
+      "playedCards": []
     },
     {
       "id": "P3",
-      "name": "Bot Ayla",
+      "name": "Cleo",
       "kind": "COMPUTER",
-      "hand": ["R-ORE-12", "R-ORE-13"],
-      "roads": ["S-ROAD-3"],
-      "sites": [
-        ["S-SETTLEMENT-2"]
-      ],
-      "knights": []
+      "hand": {
+        "BRICK": 2,
+        "WOOD": 2,
+        "WOOL": 0,
+        "GRAIN": 3,
+        "ORE": 3
+      },
+      "developmentCards": [],
+      "playedCards": []
     },
     {
       "id": "P4",
-      "name": "Bot Kerem",
+      "name": "Dev",
       "kind": "COMPUTER",
-      "hand": ["R-ORE-07", "R-ORE-02"],
-      "roads": ["S-ROAD-4"],
-      "sites": [
-        ["S-SETTLEMENT-3"]
-      ],
-      "knights": []
+      "hand": {
+        "BRICK": 6,
+        "WOOD": 0,
+        "WOOL": 0,
+        "GRAIN": 5,
+        "ORE": 0
+      },
+      "developmentCards": [],
+      "playedCards": []
     }
   ],
-  "resourceDeck": ["R-ORE-10", "R-BRICK-05", "R-GRAIN-10", "R-ORE-05", "R-GRAIN-04", "R-GRAIN-12", "R-BRICK-11", "R-BRICK-04", "R-GRAIN-07", "R-ORE-03", "R-WOOL-06", "R-BRICK-08", "R-GRAIN-05", "R-GRAIN-01", "R-WOOL-12", "R-WOOL-13", "R-WOOD-11", "R-BRICK-09", "R-ORE-11", "R-ORE-06", "R-GRAIN-09", "R-WOOD-03", "R-WOOD-04", "R-BRICK-03", "R-WOOL-10", "R-ORE-04", "R-WOOL-14", "R-WOOL-02", "R-WOOD-06", "R-WOOD-08", "R-WOOL-08", "R-WOOL-01", "R-ORE-01", "R-GRAIN-11", "R-GRAIN-02", "R-WOOD-09", "R-WOOL-03", "R-GRAIN-08", "R-WOOD-05", "R-ORE-08", "R-ORE-09", "R-WOOD-02", "R-GRAIN-06", "R-WOOL-04", "R-BRICK-01", "R-BRICK-07", "R-WOOL-09", "R-WOOD-01", "R-WOOL-07", "R-BRICK-06", "R-BRICK-02", "R-WOOL-05", "R-WOOL-11"],
-  "resourceDiscard": [],
-  "buildingDeck": ["B-ROAD-02", "B-ROAD-07", "B-ROAD-09", "B-CITY-02", "B-ROAD-03", "B-SETTLEMENT-03", "B-SETTLEMENT-10", "B-KNIGHT-03", "B-SETTLEMENT-11", "B-SETTLEMENT-01", "B-SETTLEMENT-06", "B-SETTLEMENT-05", "B-KNIGHT-01", "B-KNIGHT-04", "B-ROAD-04", "B-KNIGHT-05", "B-ROAD-10", "B-KNIGHT-08", "B-KNIGHT-06", "B-SETTLEMENT-09", "B-KNIGHT-02", "B-SETTLEMENT-04", "B-ROAD-05", "B-SETTLEMENT-08", "B-CITY-01", "B-ROAD-06", "B-CITY-03", "B-ROAD-01", "B-CITY-05"],
-  "market": ["B-SETTLEMENT-02", "B-SETTLEMENT-07", "B-KNIGHT-07", "B-ROAD-08", "B-CITY-04"],
-  "metropolisSupply": ["M-1", "M-2", "M-3", "M-4"],
-  "eventDeck": ["E-ABUNDANCE", "E-ROBBER-1", "E-ROBBER-3", "E-NEWYEAR", "E-ROBBER-2", "E-HARVEST", "E-CHARITY"],
-  "eventDiscard": [],
-  "box": [],
+  "buildings": [
+    {
+      "type": "SETTLEMENT",
+      "owner": "P1",
+      "vertex": 3
+    },
+    {
+      "type": "CITY",
+      "owner": "P1",
+      "vertex": 4
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P2",
+      "vertex": 12
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P3",
+      "vertex": 13
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P3",
+      "vertex": 14
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P2",
+      "vertex": 16
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P4",
+      "vertex": 25
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P2",
+      "vertex": 27
+    },
+    {
+      "type": "CITY",
+      "owner": "P1",
+      "vertex": 28
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P4",
+      "vertex": 29
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P3",
+      "vertex": 39
+    }
+  ],
+  "roads": [
+    {
+      "owner": "P1",
+      "edge": 0
+    },
+    {
+      "owner": "P1",
+      "edge": 1
+    },
+    {
+      "owner": "P2",
+      "edge": 6
+    },
+    {
+      "owner": "P2",
+      "edge": 11
+    },
+    {
+      "owner": "P3",
+      "edge": 13
+    },
+    {
+      "owner": "P3",
+      "edge": 14
+    },
+    {
+      "owner": "P3",
+      "edge": 15
+    },
+    {
+      "owner": "P2",
+      "edge": 19
+    },
+    {
+      "owner": "P2",
+      "edge": 23
+    },
+    {
+      "owner": "P2",
+      "edge": 33
+    },
+    {
+      "owner": "P4",
+      "edge": 35
+    },
+    {
+      "owner": "P4",
+      "edge": 37
+    },
+    {
+      "owner": "P2",
+      "edge": 39
+    },
+    {
+      "owner": "P1",
+      "edge": 41
+    },
+    {
+      "owner": "P4",
+      "edge": 47
+    },
+    {
+      "owner": "P2",
+      "edge": 49
+    },
+    {
+      "owner": "P3",
+      "edge": 50
+    },
+    {
+      "owner": "P3",
+      "edge": 56
+    },
+    {
+      "owner": "P3",
+      "edge": 57
+    }
+  ],
+  "developmentDeck": ["VP-02", "RB-02", "WF-01", "KN-12", "KN-14", "KN-03", "KN-09", "KN-13", "RB-01", "KN-10", "KN-05", "VP-01", "KN-11", "VP-03", "KN-02", "VP-04", "KN-04", "WF-02", "MO-02", "VP-05", "KN-01"],
+  "turn": {
+    "number": 59,
+    "active": "P3",
+    "phase": "ACTION",
+    "phaseAfterRobber": "ACTION",
+    "setupStep": 8,
+    "setupAnchor": -1,
+    "dice": [6, 6],
+    "developmentCardPlayed": false,
+    "freeRoads": 0
+  },
   "awards": {
     "LONGEST_ROAD": null,
-    "LARGEST_ARMY": null
+    "LARGEST_ARMY": "P1"
   },
-  "log": ["New game: 4 players, metropolis side A.", "Çağrı holds the marked starting settlement and begins.", "Turn 1: Çağrı."]
+  "winner": null,
+  "log": ["New game on the standard map with 4 players.", "Setup: each player places a settlement and a road, then again in reverse order.", "Ada places first.", "Ada places a settlement.", "Ada places a road.", "Ben places a settlement.", "Ben places a road.", "Cleo places a settlement.", "Cleo places a road.", "Dev places a settlement.", "Dev places a road.", "Dev places a settlement. Starting resources: 1 Brick, 1 Grain, 1 Ore.", "Dev places a road.", "Cleo places a settlement. Starting resources: 1 Wood, 1 Wool, 1 Ore.", "Cleo places a road.", "Ben places a settlement. Starting resources: 1 Brick, 1 Wood.", "Ben places a road.", "Ada places a settlement. Starting resources: 2 Ore.", "Ada places a road.", "Setup complete. Turn 1: Ada rolls the dice.", "Ada rolls 4 + 1 = 5.", "Ada receives 1 Wool.", "Cleo receives 1 Wool.", "Ada receives 1 Grain.", "Dev receives 1 Grain.", "Turn 2: Ben.", "Ben rolls 1 + 1 = 2.", "Nobody produces anything.", "Ben builds a road for 1 Brick, 1 Wood.", "Turn 3: Cleo.", "Cleo rolls 1 + 6 = 7.", "Cleo must move the robber.", "Cleo moves the robber to Quarry 6.", "Cleo steals a card from Ada.", "Turn 4: Dev.", "Dev rolls 5 + 5 = 10.", "Ben receives 2 Brick.", "Turn 5: Ada.", "Ada rolls 5 + 2 = 7.", "Ada must move the robber.", "Ada moves the robber to Clay pit 8.", "Ada steals a card from Cleo.", "Turn 6: Ben.", "Ben rolls 3 + 5 = 8.", "Ben receives 1 Wood.", "Ada receives 1 Wood.", "Turn 7: Cleo.", "Cleo rolls 2 + 1 = 3.", "Nobody produces anything.", "Turn 8: Dev.", "Dev rolls 6 + 5 = 11.", "Dev receives 1 Wood.", "Dev receives 1 Ore.", "Dev builds a road for 1 Brick, 1 Wood.", "Turn 9: Ada.", "Ada rolls 5 + 4 = 9.", "Dev receives 1 Brick.", "Ben receives 1 Wool.", "Cleo receives 1 Wool.", "Turn 10: Ben.", "Ben rolls 3 + 3 = 6.", "Dev receives 1 Wool.", "Ada receives 1 Ore.", "Ben receives 1 Ore.", "Turn 11: Cleo.", "Cleo rolls 3 + 4 = 7.", "Cleo must move the robber.", "Cleo moves the robber to Quarry 6.", "Cleo steals a card from Ada.", "Turn 12: Dev.", "Dev rolls 2 + 6 = 8.", "Dev receives 1 Brick.", "Cleo receives 1 Brick.", "Ben receives 1 Wood.", "Ada receives 1 Wood.", "Turn 13: Ada.", "Ada rolls 6 + 6 = 12.", "Cleo receives 1 Wood.", "Turn 14: Ben.", "Ben rolls 4 + 3 = 7.", "Cleo has more than 7 cards and returns 1 Brick, 2 Wool, 1 Ore.", "Ben must move the robber.", "Ben moves the robber to Clay pit 8.", "Ben steals a card from Dev.", "Turn 15: Cleo.", "Cleo rolls 4 + 1 = 5.", "Ada receives 1 Wool.", "Cleo receives 1 Wool.", "Ada receives 1 Grain.", "Dev receives 1 Grain.", "Turn 16: Dev.", "Dev rolls 4 + 2 = 6.", "Dev receives 1 Wool.", "Ada receives 1 Ore.", "Ben receives 1 Ore.", "Turn 17: Ada.", "Ada rolls 3 + 3 = 6.", "Dev receives 1 Wool.", "Ada receives 1 Ore.", "Ben receives 1 Ore.", "Ada buys a development card.", "Ada trades 2 Wood with the bank for 1 Grain.", "Turn 18: Ben.", "Ben rolls 5 + 2 = 7.", "Ben has more than 7 cards and returns 1 Brick, 1 Wood, 1 Wool, 1 Ore.", "Dev has more than 7 cards and returns 1 Brick, 1 Wool, 2 Grain.", "Ben must move the robber.", "Ben moves the robber to Farmland 5.", "Ben steals a card from Ada.", "Turn 19: Cleo.", "Cleo rolls 1 + 6 = 7.", "Cleo must move the robber.", "Cleo moves the robber to Quarry 6.", "Cleo steals a card from Ben.", "Turn 20: Dev.", "Dev rolls 4 + 2 = 6.", "Dev receives 1 Wool.", "Turn 21: Ada.", "Ada plays a Knight.", "Ada moves the robber to Clay pit 8.", "Ada steals a card from Dev.", "Ada rolls 6 + 4 = 10.", "Ben receives 2 Brick.", "Turn 22: Ben.", "Ben rolls 3 + 4 = 7.", "Ben must move the robber.", "Ben moves the robber to Farmland 5.", "Ben steals a card from Ada.", "Turn 23: Cleo.", "Cleo rolls 2 + 4 = 6.", "Dev receives 1 Wool.", "Ada receives 1 Ore.", "Ben receives 1 Ore.", "Turn 24: Dev.", "Dev rolls 1 + 4 = 5.", "Ada receives 1 Wool.", "Cleo receives 1 Wool.", "Turn 25: Ada.", "Ada rolls 2 + 1 = 3.", "Nobody produces anything.", "Turn 26: Ben.", "Ben rolls 1 + 1 = 2.", "Nobody produces anything.", "Turn 27: Cleo.", "Cleo rolls 2 + 3 = 5.", "Ada receives 1 Wool.", "Cleo receives 1 Wool.", "Cleo trades 4 Wool with the bank for 1 Grain.", "Turn 28: Dev.", "Dev rolls 5 + 5 = 10.", "Ben receives 2 Brick.", "Turn 29: Ada.", "Ada rolls 3 + 3 = 6.", "Dev receives 1 Wool.", "Ada receives 1 Ore.", "Ben receives 1 Ore.", "Ada buys a development card.", "Turn 30: Ben.", "Ben rolls 5 + 5 = 10.", "Ben receives 2 Brick.", "Ben trades 4 Brick with the bank for 1 Grain.", "Ben builds a settlement for 1 Brick, 1 Wood, 1 Wool, 1 Grain.", "Ben builds a road for 1 Brick, 1 Wood.", "Turn 31: Cleo.", "Cleo rolls 5 + 3 = 8.", "Dev receives 1 Brick.", "Cleo receives 1 Brick.", "Ben receives 2 Wood.", "Ada receives 1 Wood.", "Cleo builds a road for 1 Brick, 1 Wood.", "Turn 32: Dev.", "Dev rolls 3 + 3 = 6.", "Dev receives 1 Wool.", "Ada receives 1 Ore.", "Ben receives 1 Ore.", "Dev trades 4 Wool with the bank for 1 Grain.", "Turn 33: Ada.", "Ada rolls 2 + 1 = 3.", "Nobody produces anything.", "Ada plays Monopoly on Ore and collects 9 card(s).", "Ada trades 4 Ore with the bank for 1 Grain.", "Ada buys a development card.", "Ada trades 4 Ore with the bank for 1 Grain.", "Ada buys a development card.", "Turn 34: Ben.", "Ben rolls 6 + 2 = 8.", "Dev receives 1 Brick.", "Cleo receives 1 Brick.", "Ben receives 2 Wood.", "Ada receives 1 Wood.", "Ben builds a road for 1 Brick, 1 Wood.", "Turn 35: Cleo.", "Cleo rolls 4 + 3 = 7.", "Cleo must move the robber.", "Cleo moves the robber to Forest 8.", "Cleo steals a card from Ben.", "Cleo builds a road for 1 Brick, 1 Wood.", "Turn 36: Dev.", "Dev rolls 4 + 4 = 8.", "Dev receives 1 Brick.", "Cleo receives 1 Brick.", "Turn 37: Ada.", "Ada plays a Knight.", "Ada moves the robber to Clay pit 8.", "Ada steals a card from Dev.", "Ada rolls 1 + 6 = 7.", "Ada must move the robber.", "Ada moves the robber to Meadow 9.", "Ada steals a card from Ben.", "Ada builds a road for 1 Brick, 1 Wood.", "Ada trades 2 Wood with the bank for 1 Grain.", "Turn 38: Ben.", "Ben rolls 2 + 3 = 5.", "Ada receives 1 Wool.", "Cleo receives 1 Wool.", "Ada receives 1 Grain.", "Dev receives 1 Grain.", "Turn 39: Cleo.", "Cleo rolls 6 + 2 = 8.", "Dev receives 1 Brick.", "Cleo receives 1 Brick.", "Ben receives 2 Wood.", "Ada receives 1 Wood.", "Turn 40: Dev.", "Dev rolls 5 + 3 = 8.", "Dev receives 1 Brick.", "Cleo receives 1 Brick.", "Ben receives 2 Wood.", "Ada receives 1 Wood.", "Turn 41: Ada.", "Ada rolls 5 + 4 = 9.", "Dev receives 1 Brick.", "Ada plays a Knight.", "Ada takes Largest Army (+2 VP).", "Ada moves the robber to Clay pit 8.", "Ada steals a card from Dev.", "Ada builds a city for 2 Grain, 3 Ore.", "Turn 42: Ben.", "Ben rolls 6 + 6 = 12.", "Cleo receives 1 Wood.", "Turn 43: Cleo.", "Cleo rolls 4 + 5 = 9.", "Dev receives 1 Brick.", "Ben receives 1 Wool.", "Cleo receives 1 Wool.", "Cleo builds a settlement for 1 Brick, 1 Wood, 1 Wool, 1 Grain.", "Turn 44: Dev.", "Dev rolls 3 + 6 = 9.", "Dev receives 1 Brick.", "Ben receives 1 Wool.", "Cleo receives 1 Wool.", "Turn 45: Ada.", "Ada rolls 6 + 6 = 12.", "Cleo receives 2 Wood.", "Turn 46: Ben.", "Ben rolls 3 + 2 = 5.", "Ada receives 2 Wool.", "Cleo receives 1 Wool.", "Ada receives 2 Grain.", "Dev receives 1 Grain.", "Turn 47: Cleo.", "Cleo rolls 5 + 3 = 8.", "Ben receives 2 Wood.", "Ada receives 2 Wood.", "Cleo builds a road for 1 Brick, 1 Wood.", "Cleo builds a road for 1 Brick, 1 Wood.", "Turn 48: Dev.", "Dev rolls 1 + 6 = 7.", "Dev has more than 7 cards and returns 4 Brick, 1 Grain.", "Ada has more than 7 cards and returns 3 Wood, 2 Wool.", "Ben has more than 7 cards and returns 4 Wood.", "Dev must move the robber.", "Dev moves the robber to Forest 8.", "Dev steals a card from Ada.", "Turn 49: Ada.", "Ada rolls 6 + 4 = 10.", "Ben receives 2 Brick.", "Ada builds a settlement for 1 Brick, 1 Wood, 1 Wool, 1 Grain.", "Turn 50: Ben.", "Ben rolls 4 + 3 = 7.", "Ben must move the robber.", "Ben moves the robber to Meadow 5.", "Ben steals a card from Ada.", "Ben builds a road for 1 Brick, 1 Wood.", "Ben builds a road for 1 Brick, 1 Wood.", "Turn 51: Cleo.", "Cleo rolls 3 + 1 = 4.", "Cleo receives 1 Grain.", "Ada receives 1 Ore.", "Cleo receives 1 Ore.", "Turn 52: Dev.", "Dev rolls 5 + 3 = 8.", "Dev receives 1 Brick.", "Cleo receives 1 Brick.", "Ben receives 2 Wood.", "Ada receives 2 Wood.", "Turn 53: Ada.", "Ada rolls 2 + 1 = 3.", "Nobody produces anything.", "Turn 54: Ben.", "Ben rolls 3 + 6 = 9.", "Dev receives 1 Brick.", "Ben receives 1 Wool.", "Cleo receives 1 Wool.", "Turn 55: Cleo.", "Cleo rolls 6 + 2 = 8.", "Dev receives 1 Brick.", "Cleo receives 1 Brick.", "Ben receives 2 Wood.", "Ada receives 2 Wood.", "Cleo trades 4 Wool with the bank for 1 Ore.", "Turn 56: Dev.", "Dev rolls 1 + 3 = 4.", "Cleo receives 1 Grain.", "Ada receives 1 Ore.", "Cleo receives 1 Ore.", "Turn 57: Ada.", "Ada rolls 3 + 2 = 5.", "Ada receives 2 Grain.", "Dev receives 1 Grain.", "Ada trades 2 Wood with the bank for 1 Ore.", "Ada builds a city for 2 Grain, 3 Ore.", "Turn 58: Ben.", "Ben rolls 1 + 2 = 3.", "Nobody produces anything.", "Turn 59: Cleo.", "Cleo rolls 6 + 6 = 12.", "Cleo receives 2 Wood."]
 }

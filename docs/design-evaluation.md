@@ -27,6 +27,12 @@ stays faithful to the printed rules. All evidence is kept in
 | `run3-after-test-update.txt` | `mvn test` output after adding the new test and updating the composition test: **75 tests, 0 failures** |
 | `run4-old-save-in-variant.txt` | Result of loading an existing version-1 save file in the variant |
 
+The project was renamed from *Catan* to *Catan* (package `edu.cs2001.catan`) after the
+exercise, so all four runs were recorded again on 12 December 2026 against the renamed code,
+in the same order and on a fresh copy. For `run1` the two original assertions
+(`assertEquals(7, …)`, see step 4) were put back temporarily. The results are the same as in
+the first recording.
+
 ## 1. Prediction before the change
 
 Before writing any code we listed what *should* need to change if the design is right:

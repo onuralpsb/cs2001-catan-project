@@ -1,7 +1,7 @@
 # AI-use statement
 
 **Team:** Onur Alp Sabuncu (230201045) · Çağrı Oyar (230201017)
-**Project:** Hearthland, CS2001 Topic 50
+**Project:** Catan, CS2001 Topic 50
 
 ## Tools used
 

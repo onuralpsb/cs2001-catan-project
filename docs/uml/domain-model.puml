@@ -1,5 +1,5 @@
 @startuml DomainModel
-' Hearthland - domain model: card hierarchy, rule interfaces and composition
+' Catan - domain model: card hierarchy, rule interfaces and composition
 skinparam classAttributeIconSize 0
 skinparam defaultFontName Helvetica
 skinparam shadowing false

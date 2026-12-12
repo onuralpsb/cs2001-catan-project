@@ -1,48 +1,298 @@
 {
-  "format": "hearthland-save",
+  "format": "catan-save",
   "version": 1,
-  "savedAt": "2026-12-12T09:50:40.075871Z",
-  "settings": {
-    "metropolisSide": "A"
-  },
-  "turn": {
-    "number": 1,
-    "activePlayer": "P2",
-    "phase": "PRODUCTION",
-    "tradeUsed": false,
-    "exchangeUsed": false,
-    "winner": null
+  "savedAt": "2026-12-12T12:19:25.195089Z",
+  "map": "Standard map",
+  "board": {
+    "tiles": [
+      {
+        "terrain": "QUARRY",
+        "number": 6
+      },
+      {
+        "terrain": "QUARRY",
+        "number": 4
+      },
+      {
+        "terrain": "MEADOW",
+        "number": 2
+      },
+      {
+        "terrain": "CLAY_PIT",
+        "number": 10
+      },
+      {
+        "terrain": "MEADOW",
+        "number": 9
+      },
+      {
+        "terrain": "FOREST",
+        "number": 12
+      },
+      {
+        "terrain": "MEADOW",
+        "number": 6
+      },
+      {
+        "terrain": "FOREST",
+        "number": 8
+      },
+      {
+        "terrain": "FARMLAND",
+        "number": 5
+      },
+      {
+        "terrain": "QUARRY",
+        "number": 11
+      },
+      {
+        "terrain": "FOREST",
+        "number": 11
+      },
+      {
+        "terrain": "CLAY_PIT",
+        "number": 9
+      },
+      {
+        "terrain": "MEADOW",
+        "number": 5
+      },
+      {
+        "terrain": "CLAY_PIT",
+        "number": 8
+      },
+      {
+        "terrain": "BADLANDS",
+        "number": 0
+      },
+      {
+        "terrain": "FARMLAND",
+        "number": 10
+      },
+      {
+        "terrain": "FARMLAND",
+        "number": 4
+      },
+      {
+        "terrain": "FARMLAND",
+        "number": 3
+      },
+      {
+        "terrain": "FOREST",
+        "number": 3
+      }
+    ],
+    "harbors": ["BRICK", "GENERIC", "WOOD", "GENERIC", "GENERIC", "GRAIN", "GENERIC", "WOOL", "ORE"],
+    "robber": 12
   },
   "players": [
     {
       "id": "P1",
-      "name": "Onur",
+      "name": "Ada",
       "kind": "HUMAN",
-      "hand": ["R-GRAIN-03", "R-WOOD-07"],
-      "roads": ["S-ROAD-1"],
-      "sites": [
-        ["S-SETTLEMENT-4"]
-      ],
-      "knights": []
+      "hand": {
+        "BRICK": 0,
+        "WOOD": 2,
+        "WOOL": 0,
+        "GRAIN": 0,
+        "ORE": 0
+      },
+      "developmentCards": [],
+      "playedCards": ["KN-07", "MO-01", "KN-06", "KN-08"]
     },
     {
       "id": "P2",
-      "name": "Çağrı",
+      "name": "Ben",
       "kind": "COMPUTER",
-      "hand": ["R-WOOD-10", "R-BRICK-10"],
-      "roads": ["S-ROAD-2"],
-      "sites": [
-        ["S-SETTLEMENT-1"]
-      ],
-      "knights": []
+      "hand": {
+        "BRICK": 0,
+        "WOOD": 5,
+        "WOOL": 4,
+        "GRAIN": 0,
+        "ORE": 0
+      },
+      "developmentCards": [],
+      "playedCards": []
     },
     {
       "id": "P3",
-      "name": "Bot Ayla",
+      "name": "Cleo",
       "kind": "COMPUTER",
-      "hand": ["R-ORE-12", "R-ORE-13"],
-      "roads": ["S-ROAD-3"],
-      "sites": [
-        ["S-SETTLEMENT-2"]
-      ],
-      "knights":
+      "hand": {
+        "BRICK": 2,
+        "WOOD": 2,
+        "WOOL": 0,
+        "GRAIN": 3,
+        "ORE": 3
+      },
+      "developmentCards": [],
+      "playedCards": []
+    },
+    {
+      "id": "P4",
+      "name": "Dev",
+      "kind": "COMPUTER",
+      "hand": {
+        "BRICK": 6,
+        "WOOD": 0,
+        "WOOL": 0,
+        "GRAIN": 5,
+        "ORE": 0
+      },
+      "developmentCards": [],
+      "playedCards": []
+    }
+  ],
+  "buildings": [
+    {
+      "type": "SETTLEMENT",
+      "owner": "P1",
+      "vertex": 3
+    },
+    {
+      "type": "CITY",
+      "owner": "P1",
+      "vertex": 4
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P2",
+      "vertex": 12
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P3",
+      "vertex": 13
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P3",
+      "vertex": 14
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P2",
+      "vertex": 16
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P4",
+      "vertex": 25
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P2",
+      "vertex": 27
+    },
+    {
+      "type": "CITY",
+      "owner": "P1",
+      "vertex": 28
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P4",
+      "vertex": 29
+    },
+    {
+      "type": "SETTLEMENT",
+      "owner": "P3",
+      "vertex": 39
+    }
+  ],
+  "roads": [
+    {
+      "owner": "P1",
+      "edge": 0
+    },
+    {
+      "owner": "P1",
+      "edge": 1
+    },
+    {
+      "owner": "P2",
+      "edge": 6
+    },
+    {
+      "owner": "P2",
+      "edge": 11
+    },
+    {
+      "owner": "P3",
+      "edge": 13
+    },
+    {
+      "owner": "P3",
+      "edge": 14
+    },
+    {
+      "owner": "P3",
+      "edge": 15
+    },
+    {
+      "owner": "P2",
+      "edge": 19
+    },
+    {
+      "owner": "P2",
+      "edge": 23
+    },
+    {
+      "owner": "P2",
+      "edge": 33
+    },
+    {
+      "owner": "P4",
+      "edge": 35
+    },
+    {
+      "owner": "P4",
+      "edge": 37
+    },
+    {
+      "owner": "P2",
+      "edge": 39
+    },
+    {
+      "owner": "P1",
+      "edge": 41
+    },
+    {
+      "owner": "P4",
+      "edge": 47
+    },
+    {
+      "owner": "P2",
+      "edge": 49
+    },
+    {
+      "owner": "P3",
+      "edge": 50
+    },
+    {
+      "owner": "P3",
+      "edge": 56
+    },
+    {
+      "owner": "P3",
+      "edge": 57
+    }
+  ],
+  "developmentDeck": ["VP-02", "RB-02", "WF-01", "KN-12", "KN-14", "KN-03", "KN-09", "KN-13", "RB-01", "KN-10", "KN-05", "VP-01", "KN-11", "VP-03", "KN-02", "VP-04", "KN-04", "WF-02", "MO-02", "VP-05", "KN-01"],
+  "turn": {
+    "number": 59,
+    "active": "P3",
+    "phase": "ACTION",
+    "phaseAfterRobber": "ACTION",
+    "setupStep": 8,
+    "setupAnchor": -1,
+    "dice": [6, 6],
+    "developmentCardPlayed": false,
+    "freeRoads": 0
+  },
+  "awards": {
+    "LONGEST_ROAD": null,
+    "LARGEST_ARMY": "P1"
+  },
+  "winner": null,
+  "log": ["New game on the standard map with 4 players.", "Setup: each player places a settlement and a road, then again in reverse order.", "Ada places first.", "Ada places a settlement.", "Ada places a road.", "Ben places a settlement.", "Ben places a road.", "Cleo places a settlement.", "Cleo places a road.", "Dev places a settlement.", "Dev places a road.", "Dev places a settlement. Starting resources: 1 Brick, 1 Grain, 1 Ore.", "Dev places a road.", "Cleo places a settlement. Starting resources: 1 Wood, 1 Wool, 1 Ore.", "Cleo places a road.", "Ben places a settlement. Starting resources: 1 Brick, 1 Wood.", "Ben places a road.", "Ada places a settlement. Starting resources: 2 Ore.", "Ada places a road.", "Setup complete. Turn 1: Ada rolls the dice.", "Ada rolls 4 + 1 = 5.", "Ada receives 1 Wool.", "Cleo receives 1 Wool.", "Ada receives 1 Grain.", "Dev receives 1 Grain.", "Turn 2: Ben.", "Ben rolls 1 + 1 = 2.", "Nobody produces anything.", "Ben builds a road for 1 Brick, 1 Wood.", "Turn 3: Cleo.", "Cleo rolls 1 + 6 = 7.", "Cleo must move the robber.", "Cleo moves the robber to Quarry 6.", "Cleo steals a card from Ada.", "Turn 4: Dev.", "Dev rolls 5 + 5 = 10.", "Ben receives 2 Brick.", "Turn 5: Ada.", "Ada rolls 5 + 2 = 7.", "Ada must move the robber.", "Ada moves the robber to Clay pit 8.", "Ada steals a card from Cleo.", "Turn 6: Ben.", "Ben rolls 3 + 5 = 8.", "Ben receives 1 Wood.", "Ada receives 1 Wood.", "Turn 7: Cleo.", "Cleo rolls 2 + 1 = 3.", "Nobody produces anything.", "Turn 8: Dev.", "Dev rolls 6 + 5 = 11.", "Dev receives 1 Wood.", "Dev receives 1 Ore.", "Dev builds a road for 1 Brick, 1 Wood.", "Turn 9: Ada.", "Ada rolls 5 + 4 = 9.", "Dev receives 1 Brick.", "Ben receives 1 Wool.", "Cleo receives 1 Wool.", "Turn 10: Ben.", "Ben rolls 3 + 3 = 6.", "Dev receives 1 Wool.", "Ada receives 1 Ore.", "Ben receives 1 Ore.", "Turn 11: Cleo.", "Cleo rolls 3 + 4 = 7.", "Cleo must move the robber.", "Cleo moves the robber to Quarry 6.", "Cleo steals a card from Ada.", "Turn 12: Dev.", "Dev rolls 2 + 6 = 8

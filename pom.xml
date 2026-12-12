@@ -5,10 +5,10 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>edu.cs2001</groupId>
-    <artifactId>hearthland</artifactId>
+    <artifactId>catan</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
-    <name>Hearthland - CS2001 Topic 50 card-building game</name>
+    <name>Catan - CS2001 Topic 50 (Catan) board game</name>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
@@ -28,7 +28,7 @@
     </dependencies>
 
     <build>
-        <finalName>hearthland</finalName>
+        <finalName>catan</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -60,7 +60,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>edu.cs2001.hearthland.app.Main</mainClass>
+                            <mainClass>edu.cs2001.catan.app.Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>

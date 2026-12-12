@@ -1,0 +1,105 @@
+<html>
+<head>
+<style>
+body { font-family: SansSerif; font-size: 12pt; margin: 14px; }
+h1 { color: #24333D; font-size: 20pt; }
+h2 { color: #24333D; font-size: 15pt; margin-top: 14px; }
+td, th { padding: 3px 8px; }
+th { background-color: #DCE6EC; text-align: left; }
+.note { color: #5E5A52; }
+</style>
+</head>
+<body>
+<h1>Catan — rules</h1>
+<p>Catan is a game for <b>3 or 4 players</b> on a hexagonal island. Players collect resources from the
+land, trade, and build roads, settlements and cities. <b>The first player who has 10 or more victory points
+during their own turn wins immediately.</b></p>
+
+<h2>The island</h2>
+<table>
+<tr><th>Terrain</th><th>Tiles</th><th>Produces</th></tr>
+<tr><td>Forest</td><td>4</td><td>Wood</td></tr>
+<tr><td>Clay pit</td><td>3</td><td>Brick</td></tr>
+<tr><td>Meadow</td><td>4</td><td>Wool</td></tr>
+<tr><td>Farmland</td><td>4</td><td>Grain</td></tr>
+<tr><td>Quarry</td><td>3</td><td>Ore</td></tr>
+<tr><td>Badlands</td><td>1</td><td>nothing (the robber starts here)</td></tr>
+</table>
+<p>Every productive tile carries a number token from 2 to 12 (no 7). The dots under a number show how likely
+it is: 6 and 8 (red) are rolled most often. Nine harbors lie on the coast: four 3:1 harbors and one 2:1 harbor
+for each resource. The <b>standard map</b> is the same in every game; the <b>random map</b> shuffles tiles,
+numbers and harbors, and never puts two red numbers next to each other.</p>
+
+<h2>Setup</h2>
+<ul>
+<li>In seat order, each player places one settlement on a free intersection and one road on a path touching it.</li>
+<li>Then, in <b>reverse</b> order, each player places a second settlement and road. The second settlement
+immediately gives one resource card for every productive tile around it.</li>
+<li>Distance rule: a settlement may never be placed next to another settlement or city (at least two paths apart).</li>
+</ul>
+
+<h2>A turn</h2>
+<p><b>1. Roll the dice.</b> Every settlement next to a tile showing the rolled number produces 1 card of that
+tile's resource; every city produces 2. A tile with the robber produces nothing. If the bank cannot pay
+everybody for a resource, nobody receives it, unless only one player is owed it (that player gets what is left).</p>
+<p><b>Rolling a 7.</b> Nobody produces. Every player with more than 7 resource cards returns half of them
+(rounded down) to the bank. Then the active player moves the robber to another tile and steals 1 random
+resource card from a player who has a settlement or city on that tile.</p>
+<p><b>2. Trade and build</b>, in any order and as often as you can pay:</p>
+<ul>
+<li><b>Trade with a player:</b> offer cards to one other player; both sides need at least one card and the
+same resource cannot be on both sides. The other player accepts or declines.</li>
+<li><b>Trade with the bank:</b> 4 identical cards for 1 card of your choice; 3:1 with a 3:1 harbor; 2:1 for the
+harbor's resource with a 2:1 harbor. You use a harbor if one of your settlements or cities touches it.</li>
+<li><b>Build</b> (see below) or <b>buy a development card</b>.</li>
+</ul>
+<p><b>3. End your turn.</b> Play passes clockwise.</p>
+
+<h2>Building</h2>
+<table>
+<tr><th>Piece</th><th>Cost</th><th>Pieces each</th><th>Rules</th></tr>
+<tr><td>Road</td><td>1 Brick, 1 Wood</td><td>15</td><td>On a free path connected to your road, settlement or city.
+An opponent's building on an intersection cuts your network there.</td></tr>
+<tr><td>Settlement</td><td>1 Brick, 1 Wood, 1 Wool, 1 Grain</td><td>5</td><td>1 VP. On a free intersection touching
+your road, respecting the distance rule.</td></tr>
+<tr><td>City</td><td>2 Grain, 3 Ore</td><td>4</td><td>2 VP. Replaces one of your settlements (the settlement returns
+to your supply) and produces 2 cards.</td></tr>
+<tr><td>Development card</td><td>1 Wool, 1 Grain, 1 Ore</td><td>25 in the deck</td><td>Drawn face down from the deck.</td></tr>
+</table>
+
+<h2>Development cards</h2>
+<table>
+<tr><th>Card</th><th>Copies</th><th>Effect</th></tr>
+<tr><td>Knight</td><td>14</td><td>Move the robber and steal 1 card. Counts towards Largest Army.</td></tr>
+<tr><td>Road Builders</td><td>2</td><td>Build 2 roads for free.</td></tr>
+<tr><td>Windfall</td><td>2</td><td>Take any 2 resource cards from the bank.</td></tr>
+<tr><td>Monopoly</td><td>2</td><td>Name a resource; every other player gives you all their cards of it.</td></tr>
+<tr><td>Victory Point</td><td>5</td><td>1 hidden victory point (Town Hall, Observatory, Granary, Lighthouse, Academy).</td></tr>
+</table>
+<p>You may play <b>one</b> development card per turn, before or after rolling, but never in the turn you bought
+it. Victory point cards are never played; they count as soon as you reach 10 points.</p>
+
+<h2>Special awards (2 VP each)</h2>
+<ul>
+<li><b>Longest Road:</b> the first player with a continuous road of at least <b>5</b> segments. Another player
+takes it by building a strictly longer road. If the holder's road is cut and several players tie for the
+longest road, nobody holds it until one of them is ahead.</li>
+<li><b>Largest Army:</b> the first player who has played at least <b>3</b> knights. Another player takes it by
+playing strictly more knights.</li>
+</ul>
+
+<h2>Winning</h2>
+<p>Victory points: settlement 1, city 2, Longest Road 2, Largest Army 2, each victory point card 1.
+The active player wins as soon as they have at least 10 points on their own turn.</p>
+
+<h2>Using this program</h2>
+<ul>
+<li>Use the buttons on the right. When you place a piece, the legal places are highlighted on the board; click one.</li>
+<li>When several humans share the computer, the hand is hidden until the next player clicks <i>Show my hand</i>.</li>
+<li>Computer players take their turns automatically. They do not propose trades but answer your offers.</li>
+<li>Games are saved as JSON files (Game ▸ Save). Unsaved changes are noted with * in the title.</li>
+</ul>
+<p class="note">Interpretations: free roads from Road Builders can be placed at any time during the same turn and
+expire at its end. The first player is seat 1.</p>
+</body>
+</html>

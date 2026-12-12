@@ -1,0 +1,166 @@
+{
+  "format": "catan-save",
+  "version": 1,
+  "savedAt": "2026-12-12T12:19:25.007884Z",
+  "map": "Standard map",
+  "board": {
+    "tiles": [
+      {
+        "terrain": "QUARRY",
+        "number": 6
+      },
+      {
+        "terrain": "QUARRY",
+        "number": 4
+      },
+      {
+        "terrain": "MEADOW",
+        "number": 2
+      },
+      {
+        "terrain": "CLAY_PIT",
+        "number": 10
+      },
+      {
+        "terrain": "MEADOW",
+        "number": 9
+      },
+      {
+        "terrain": "FOREST",
+        "number": 12
+      },
+      {
+        "terrain": "MEADOW",
+        "number": 6
+      },
+      {
+        "terrain": "FOREST",
+        "number": 8
+      },
+      {
+        "terrain": "FARMLAND",
+        "number": 5
+      },
+      {
+        "terrain": "QUARRY",
+        "number": 11
+      },
+      {
+        "terrain": "FOREST",
+        "number": 11
+      },
+      {
+        "terrain": "CLAY_PIT",
+        "number": 9
+      },
+      {
+        "terrain": "MEADOW",
+        "number": 5
+      },
+      {
+        "terrain": "CLAY_PIT",
+        "number": 8
+      },
+      {
+        "terrain": "BADLANDS",
+        "number": 0
+      },
+      {
+        "terrain": "FARMLAND",
+        "number": 10
+      },
+      {
+        "terrain": "FARMLAND",
+        "number": 4
+      },
+      {
+        "terrain": "FARMLAND",
+        "number": 3
+      },
+      {
+        "terrain": "FOREST",
+        "number": 3
+      }
+    ],
+    "harbors": ["BRICK", "GENERIC", "WOOD", "GENERIC", "GENERIC", "GRAIN", "GENERIC", "WOOL", "ORE"],
+    "robber": 14
+  },
+  "players": [
+    {
+      "id": "P1",
+      "name": "Ada",
+      "kind": "HUMAN",
+      "hand": {
+        "BRICK": 0,
+        "WOOD": 0,
+        "WOOL": 0,
+        "GRAIN": 0,
+        "ORE": 0
+      },
+      "developmentCards": [],
+      "playedCards": []
+    },
+    {
+      "id": "P2",
+      "name": "Ben",
+      "kind": "COMPUTER",
+      "hand": {
+        "BRICK": 0,
+        "WOOD": 0,
+        "WOOL": 0,
+        "GRAIN": 0,
+        "ORE": 0
+      },
+      "developmentCards": [],
+      "playedCards": []
+    },
+    {
+      "id": "P3",
+      "name": "Cleo",
+      "kind": "COMPUTER",
+      "hand": {
+        "BRICK": 0,
+        "WOOD": 0,
+        "WOOL": 0,
+        "GRAIN": 0,
+        "ORE": 0
+      },
+      "developmentCards": [],
+      "playedCards": []
+    },
+    {
+      "id": "P4",
+      "name": "Dev",
+      "kind": "COMPUTER",
+      "hand": {
+        "BRICK": 0,
+        "WOOD": 0,
+        "WOOL": 0,
+        "GRAIN": 0,
+        "ORE": 0
+      },
+      "developmentCards": [],
+      "playedCards": []
+    }
+  ],
+  "buildings": [],
+  "roads": [],
+  "developmentDeck": ["KN-03", "VP-01", "KN-08", "RB-01", "WF-02", "KN-02", "VP-03", "VP-04", "KN-04", "KN-13", "KN-09", "WF-01", "KN-05", "KN-14", "KN-10", "KN-01", "KN-12", "MO-01", "RB-02", "VP-05", "VP-02", "KN-07", "KN-06", "KN-11", "MO-02"],
+  "turn": {
+    "number": 0,
+    "active": "P1",
+    "phase": "SETUP_SETTLEMENT",
+    "phaseAfterRobber": "ACTION",
+    "setupStep": 0,
+    "setupAnchor": -1,
+    "dice": [0, 0],
+    "developmentCardPlayed": false,
+    "freeRoads": 0
+  },
+  "awards": {
+    "LONGEST_ROAD": null,
+    "LARGEST_ARMY": null
+  },
+  "winner": null,
+  "log": ["New game on the standard map with 4 players.", "Setup: each player places a settlement and a road, then again in reverse order.", "Ada places first."]
+}

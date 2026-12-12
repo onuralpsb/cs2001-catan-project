@@ -1,75 +1,75 @@
 [INFO] Scanning for projects...
 [INFO] 
-[INFO] -----------------------< edu.cs2001:hearthland >------------------------
-[INFO] Building Hearthland - CS2001 Topic 50 card-building game 1.0.0
+[INFO] --------------------------< edu.cs2001:catan >--------------------------
+[INFO] Building Catan - CS2001 Topic 50 card-building game 1.0.0
 [INFO]   from pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] Loaded 24860 auto-discovered prefixes for remote repository central (prefixes-central.txt)
 [INFO] 
-[INFO] --- clean:3.5.0:clean (default-clean) @ hearthland ---
+[INFO] --- clean:3.5.0:clean (default-clean) @ catan ---
 [INFO] Deleting <project>/target
 [INFO] 
-[INFO] --- resources:3.5.0:resources (default-resources) @ hearthland ---
+[INFO] --- resources:3.5.0:resources (default-resources) @ catan ---
 [INFO] Copying 1 resource from src/main/resources to target/classes
 [INFO] 
-[INFO] --- compiler:3.13.0:compile (default-compile) @ hearthland ---
+[INFO] --- compiler:3.13.0:compile (default-compile) @ catan ---
 [INFO] Recompiling the module because of changed source code.
 [INFO] Compiling 83 source files with javac [debug release 21] to target/classes
 [INFO] 
-[INFO] --- resources:3.5.0:testResources (default-testResources) @ hearthland ---
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ catan ---
 [INFO] skip non existing resourceDirectory <project>/src/test/resources
 [INFO] 
-[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ hearthland ---
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ catan ---
 [INFO] Recompiling the module because of changed dependency.
 [INFO] Compiling 22 source files with javac [debug release 21] to target/test-classes
 [INFO] 
-[INFO] --- surefire:3.5.2:test (default-test) @ hearthland ---
+[INFO] --- surefire:3.5.2:test (default-test) @ catan ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
 [INFO] 
 [INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
-[INFO] Running edu.cs2001.hearthland.logic.AwardTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in edu.cs2001.hearthland.logic.AwardTest
-[INFO] Running edu.cs2001.hearthland.logic.FullGameSimulationTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.705 s -- in edu.cs2001.hearthland.logic.FullGameSimulationTest
-[INFO] Running edu.cs2001.hearthland.logic.BuildTest
-[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in edu.cs2001.hearthland.logic.BuildTest
-[INFO] Running edu.cs2001.hearthland.logic.EventEffectTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in edu.cs2001.hearthland.logic.EventEffectTest
-[INFO] Running edu.cs2001.hearthland.logic.ProductionAndTurnTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in edu.cs2001.hearthland.logic.ProductionAndTurnTest
-[INFO] Running edu.cs2001.hearthland.logic.GameSetupTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in edu.cs2001.hearthland.logic.GameSetupTest
-[INFO] Running edu.cs2001.hearthland.logic.MarketRulesTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in edu.cs2001.hearthland.logic.MarketRulesTest
-[INFO] Running edu.cs2001.hearthland.logic.TradeTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in edu.cs2001.hearthland.logic.TradeTest
-[INFO] Running edu.cs2001.hearthland.persistence.GameFileStoreTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.205 s -- in edu.cs2001.hearthland.persistence.GameFileStoreTest
-[INFO] Running edu.cs2001.hearthland.persistence.JsonTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in edu.cs2001.hearthland.persistence.JsonTest
-[INFO] Running edu.cs2001.hearthland.gui.CardPainterTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.830 s -- in edu.cs2001.hearthland.gui.CardPainterTest
-[INFO] Running edu.cs2001.hearthland.gui.GuiWorkflowTest
-[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.912 s -- in edu.cs2001.hearthland.gui.GuiWorkflowTest
-[INFO] Running edu.cs2001.hearthland.model.PolymorphismTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in edu.cs2001.hearthland.model.PolymorphismTest
-[INFO] Running edu.cs2001.hearthland.model.PlayerTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in edu.cs2001.hearthland.model.PlayerTest
-[INFO] Running edu.cs2001.hearthland.model.ResourceBundleTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in edu.cs2001.hearthland.model.ResourceBundleTest
+[INFO] Running edu.cs2001.catan.logic.AwardTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in edu.cs2001.catan.logic.AwardTest
+[INFO] Running edu.cs2001.catan.logic.FullGameSimulationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.364 s -- in edu.cs2001.catan.logic.FullGameSimulationTest
+[INFO] Running edu.cs2001.catan.logic.BuildTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.103 s -- in edu.cs2001.catan.logic.BuildTest
+[INFO] Running edu.cs2001.catan.logic.EventEffectTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in edu.cs2001.catan.logic.EventEffectTest
+[INFO] Running edu.cs2001.catan.logic.ProductionAndTurnTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in edu.cs2001.catan.logic.ProductionAndTurnTest
+[INFO] Running edu.cs2001.catan.logic.GameSetupTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in edu.cs2001.catan.logic.GameSetupTest
+[INFO] Running edu.cs2001.catan.logic.MarketRulesTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in edu.cs2001.catan.logic.MarketRulesTest
+[INFO] Running edu.cs2001.catan.logic.TradeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in edu.cs2001.catan.logic.TradeTest
+[INFO] Running edu.cs2001.catan.persistence.GameFileStoreTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.254 s -- in edu.cs2001.catan.persistence.GameFileStoreTest
+[INFO] Running edu.cs2001.catan.persistence.JsonTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in edu.cs2001.catan.persistence.JsonTest
+[INFO] Running edu.cs2001.catan.gui.CardPainterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.213 s -- in edu.cs2001.catan.gui.CardPainterTest
+[INFO] Running edu.cs2001.catan.gui.GuiWorkflowTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.374 s -- in edu.cs2001.catan.gui.GuiWorkflowTest
+[INFO] Running edu.cs2001.catan.model.PolymorphismTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in edu.cs2001.catan.model.PolymorphismTest
+[INFO] Running edu.cs2001.catan.model.PlayerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in edu.cs2001.catan.model.PlayerTest
+[INFO] Running edu.cs2001.catan.model.ResourceBundleTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in edu.cs2001.catan.model.ResourceBundleTest
 [INFO] 
 [INFO] Results:
 [INFO] 
 [INFO] Tests run: 74, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
-[INFO] --- jar:3.4.2:jar (default-jar) @ hearthland ---
-[INFO] Building jar: <project>/target/hearthland.jar
+[INFO] --- jar:3.4.2:jar (default-jar) @ catan ---
+[INFO] Building jar: <project>/target/catan.jar
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  14.717 s
-[INFO] Finished at: 2026-12-12T13:15:12+03:00
+[INFO] Total time:  13.702 s
+[INFO] Finished at: 2026-12-12T13:43:09+03:00
 [INFO] ------------------------------------------------------------------------

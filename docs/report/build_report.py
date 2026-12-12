@@ -5,7 +5,7 @@
 
 1. Reads report-template.html (the editable source of the report).
 2. Inserts the test-case tables from docs/test-cases.md as Appendix A.
-3. Writes report.html and prints it to Hearthland-Report.pdf with headless Google Chrome.
+3. Writes report.html and prints it to Catan-Report.pdf with headless Google Chrome.
 """
 import html
 import pathlib
@@ -96,7 +96,7 @@ def main() -> None:
     report = template.replace("<!--TEST_APPENDIX-->", test_appendix(tests))
     out_html = HERE / "report.html"
     out_html.write_text(report, encoding="utf-8")
-    pdf = HERE / "Hearthland-Report.pdf"
+    pdf = HERE / "Catan-Report.pdf"
     subprocess.run([find_chrome(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     "--print-to-pdf=" + str(pdf), out_html.as_uri()], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

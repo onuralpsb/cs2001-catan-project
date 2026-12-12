@@ -1,5 +1,5 @@
 @startuml Architecture
-' Hearthland - layered architecture: GUI -> logic -> model, persistence beside logic
+' Catan - layered architecture: GUI -> logic -> model, persistence beside logic
 skinparam classAttributeIconSize 0
 skinparam defaultFontName Helvetica
 skinparam shadowing false

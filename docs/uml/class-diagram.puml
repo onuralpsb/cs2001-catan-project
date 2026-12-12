@@ -1,5 +1,5 @@
-@startuml Hearthland
-' CS2001 Topic 50 - Hearthland: main classes, inheritance, interface implementation, associations
+@startuml Catan
+' CS2001 Topic 50 - Catan: main classes, inheritance, interface implementation, associations
 skinparam classAttributeIconSize 0
 skinparam defaultFontName Helvetica
 skinparam packageStyle rectangle
