@@ -63,6 +63,11 @@ public final class GameFileStore {
             if (!Files.readString(temp, StandardCharsets.UTF_8).equals(json)) {
                 throw new IOException("The temporary save file could not be verified.");
             }
+            try {
+                load(temp);
+            } catch (SaveFormatException error) {
+                throw new IOException("Cannot replace the previous save: " + error.getMessage(), error);
+            }
             applyNormalPermissions(temp, absolute);
             try {
                 Files.move(temp, absolute, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);

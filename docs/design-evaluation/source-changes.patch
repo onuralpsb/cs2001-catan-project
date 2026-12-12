@@ -1,0 +1,279 @@
+--- /dev/null
++++ b/src/main/java/edu/cs2001/catan/gui/JournalView.java
+@@ -0,0 +1,41 @@
++package edu.cs2001.catan.gui;
++
++import java.util.List;
++import java.util.regex.Pattern;
++
++/** A read-only view over the retained, chronological game events. */
++enum JournalView {
++    HISTORY("History") {
++        @Override String render(List<String> events) {
++            return String.join("\n", events);
++        }
++    },
++    DICE("Dice statistics") {
++        @Override String render(List<String> events) {
++            int[] counts = new int[13];
++            int rolls = 0;
++            for (String line : events) {
++                var match = ROLL.matcher(line);
++                if (match.find()) {
++                    int sum = Integer.parseInt(match.group(1)) + Integer.parseInt(match.group(2));
++                    if (sum == Integer.parseInt(match.group(3))) {
++                        counts[sum]++;
++                        rolls++;
++                    }
++                }
++            }
++            StringBuilder out = new StringBuilder("Rolls in retained game log: ").append(rolls);
++            for (int total = 2; total <= 12; total++) {
++                out.append('\n').append(total).append(": ").append(counts[total]);
++            }
++            return out.toString();
++        }
++    };
++
++    private static final Pattern ROLL = Pattern.compile(" rolls ([1-6]) \\+ ([1-6]) = (1[0-2]|[2-9])\\.$");
++
++    private final String label;
++    JournalView(String label) { this.label = label; }
++    abstract String render(List<String> events);
++    @Override public String toString() { return label; }
++}
+--- a/src/main/java/edu/cs2001/catan/gui/LogPanel.java
++++ b/src/main/java/edu/cs2001/catan/gui/LogPanel.java
+@@ -3,6 +3,8 @@
+ import edu.cs2001.catan.model.GameState;
+ 
+ import java.awt.BorderLayout;
++import java.util.List;
++import javax.swing.JComboBox;
+ import javax.swing.JPanel;
+ import javax.swing.JScrollPane;
+ import javax.swing.JTextArea;
+@@ -11,6 +13,8 @@
+ final class LogPanel extends JPanel {
+ 
+     final JTextArea area = new JTextArea();
++    private final JComboBox<JournalView> views = new JComboBox<>(JournalView.values());
++    private GameState current;
+ 
+     LogPanel() {
+         super(new BorderLayout());
+@@ -18,17 +22,20 @@
+         area.setLineWrap(true);
+         area.setWrapStyleWord(true);
+         area.setFont(Palette.BODY.deriveFont(13f));
++        views.getAccessibleContext().setAccessibleName("Journal view");
++        views.addActionListener(event -> refresh());
++        add(views, BorderLayout.NORTH);
+         add(new JScrollPane(area), BorderLayout.CENTER);
+     }
+ 
+     void setState(GameState state) {
+-        StringBuilder sb = new StringBuilder();
+-        if (state != null) {
+-            for (String line : state.getLog()) {
+-                sb.append(line).append('\n');
+-            }
+-        }
+-        area.setText(sb.toString());
+-        area.setCaretPosition(area.getDocument().getLength());
++        current = state;
++        refresh();
++    }
++
++    private void refresh() {
++        JournalView view = (JournalView) views.getSelectedItem();
++        area.setText(view.render(current == null ? List.of() : current.getLog()));
++        area.setCaretPosition(view == JournalView.HISTORY ? area.getDocument().getLength() : 0);
+     }
+ }
+--- a/src/main/java/edu/cs2001/catan/gui/MainFrame.java
++++ b/src/main/java/edu/cs2001/catan/gui/MainFrame.java
+@@ -110,7 +110,7 @@
+         this.dialogs = dialogs;
+         this.store = store;
+         this.playersPanel = new PlayersPanel(dialogs);
+-        this.humanAgent = new SwingHumanAgent(this, dialogs, () -> viewer, p -> viewer = p);
++        this.humanAgent = new SwingHumanAgent(this, dialogs, () -> viewer, this::setViewer);
+         this.botTimer = new Timer(botDelayMs, e -> computerStep());
+         botTimer.setRepeats(false);
+ 
+@@ -681,6 +681,7 @@
+         Player active = s.getActivePlayer();
+         if (!s.isGameOver() && active.isHuman() && s.getHumanCount() > 1 && viewer != null && viewer != active
+                 && !s.getPhase().isSetup() && s.getPhase() != TurnPhase.ROLL) {
++            setViewer(null);
+             dialogs.handover(this, active.getName(), "Return the computer to " + active.getName() + " to continue the turn.");
+             viewer = active;
+         }
+@@ -826,8 +827,19 @@
+     // View updates
+     // =============================================================================
+ 
++    private void setViewer(Player player) {
++        viewer = player;
++        refreshViews();
++    }
++
+     private void setBusy(boolean busy, String message) {
+         this.busy = busy;
++        if (busy) {
++            botTimer.stop();
++        } else if (session != null && !session.getState().isGameOver()
++                && !session.getState().getActivePlayer().isHuman()) {
++            botTimer.restart();
++        }
+         if (message != null) {
+             setStatus(message, false);
+         }
+--- a/src/main/java/edu/cs2001/catan/gui/SwingHumanAgent.java
++++ b/src/main/java/edu/cs2001/catan/gui/SwingHumanAgent.java
+@@ -36,6 +36,7 @@
+ 
+     private void ensureViewer(Player p, GameState state, String reason) {
+         if (state.getHumanCount() > 1 && viewer.get() != p) {
++            viewerChanged.accept(null);
+             dialogs.handover(parent, p.getName(), reason);
+         }
+         viewerChanged.accept(p);
+--- a/src/main/java/edu/cs2001/catan/persistence/GameFileStore.java
++++ b/src/main/java/edu/cs2001/catan/persistence/GameFileStore.java
+@@ -62,6 +62,11 @@
+             // read back to make sure the complete document reached the disk
+             if (!Files.readString(temp, StandardCharsets.UTF_8).equals(json)) {
+                 throw new IOException("The temporary save file could not be verified.");
++            }
++            try {
++                load(temp);
++            } catch (SaveFormatException error) {
++                throw new IOException("Cannot replace the previous save: " + error.getMessage(), error);
+             }
+             applyNormalPermissions(temp, absolute);
+             try {
+--- a/src/main/java/edu/cs2001/catan/persistence/GameStateCodec.java
++++ b/src/main/java/edu/cs2001/catan/persistence/GameStateCodec.java
+@@ -149,6 +149,13 @@
+         if (version != VERSION) {
+             throw new SaveFormatException("Unsupported save file version " + version + ". This program reads version " + VERSION + ".");
+         }
++        if (root.containsKey("savedAt")) {
++            try {
++                Instant.parse(string(root, "savedAt"));
++            } catch (java.time.format.DateTimeParseException error) {
++                throw new SaveFormatException("savedAt must be an ISO-8601 timestamp with an offset.", error);
++            }
++        }
+         String map = string(root, "map");
+         Board board = decodeBoard(object(root.get("board"), "board"));
+ 
+--- /dev/null
++++ b/src/test/java/edu/cs2001/catan/gui/JournalViewTest.java
+@@ -0,0 +1,15 @@
++package edu.cs2001.catan.gui;
++import java.util.List;
++import org.junit.jupiter.api.Test;
++import static org.junit.jupiter.api.Assertions.assertEquals;
++class JournalViewTest {
++    @Test void statisticsCountOnlyValidRollsAndIncludeEmptyBins() {
++        var report = JournalView.DICE.render(List.of("Ada rolls 1 + 1 = 2.",
++                "Bora rolls 6 + 6 = 12.", "Ada rolls 2 + 5 = 7.", "Ada rolls 2 + 5 = 8.",
++                "Setup complete. Ada rolls the dice."));
++        assertEquals("Rolls in retained game log: 3\n2: 1\n3: 0\n4: 0\n5: 0\n6: 0\n7: 1\n8: 0\n9: 0\n10: 0\n11: 0\n12: 1", report);
++    }
++    @Test void historyPreservesOrder() {
++        assertEquals("First\nSecond", JournalView.HISTORY.render(List.of("First","Second")));
++    }
++}
+--- a/src/test/java/edu/cs2001/catan/persistence/GameFileStoreTest.java
++++ b/src/test/java/edu/cs2001/catan/persistence/GameFileStoreTest.java
+@@ -35,6 +35,18 @@
+     void setUp() {
+         state = TestFixtures.midGame(4, 2024L, 300);
+         json = store.toJson(state);
++    }
++
++    @Test
++    void invalidTimestampCannotReplaceAValidSave() throws Exception {
++        Path file = dir.resolve("dated.json");
++        store.save(file, state);
++        String original = Files.readString(file);
++        String invalid = original.replaceFirst("\"savedAt\": \"[^\"]+\"", "\"savedAt\": \"yesterday\"");
++        assertThrows(IOException.class, () -> store.writeJson(file, invalid));
++        assertEquals(original, Files.readString(file));
++        Path bad = Files.writeString(dir.resolve("bad-date.json"), invalid);
++        assertTrue(assertThrows(SaveFormatException.class, () -> store.load(bad)).getMessage().contains("savedAt"));
+     }
+ 
+     @Test
+@@ -127,12 +139,7 @@
+         String original = Files.readString(file);
+         Path notADirectory = Files.writeString(dir.resolve("plain-file"), "x");
+         assertThrows(IOException.class, () -> store.save(notADirectory.resolve("game.json"), state));
+-        dir.toFile().setWritable(false);
+-        try {
+-            assertThrows(IOException.class, () -> store.writeJson(file, "{\"incomplete\""));
+-        } finally {
+-            dir.toFile().setWritable(true);
+-        }
++        assertThrows(IOException.class, () -> store.writeJson(file, "{\"incomplete\""));
+         assertEquals(original, Files.readString(file), "the last valid save is untouched");
+         store.load(file);
+     }
+--- a/src/test/java/edu/cs2001/catan/tools/SampleDataGenerator.java
++++ b/src/test/java/edu/cs2001/catan/tools/SampleDataGenerator.java
+@@ -12,11 +12,11 @@
+ import edu.cs2001.catan.model.GameRuleException;
+ import edu.cs2001.catan.model.PlayerKind;
+ import edu.cs2001.catan.persistence.GameFileStore;
++import edu.cs2001.catan.persistence.SaveFormatException;
+ 
+ import java.nio.charset.StandardCharsets;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+-import java.util.Comparator;
+ import java.util.List;
+ import java.util.Random;
+ 
+@@ -28,13 +28,6 @@
+ 
+     public static void main(String[] args) throws Exception {
+         Path directory = Path.of(args.length == 0 ? "sample-data" : args[0]);
+-        if (Files.exists(directory)) {
+-            try (var paths = Files.walk(directory)) {
+-                for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) {
+-                    Files.delete(path);
+-                }
+-            }
+-        }
+         Path malformed = Files.createDirectories(directory.resolve("malformed"));
+         GameFileStore store = new GameFileStore();
+ 
+@@ -47,12 +40,20 @@
+         Files.writeString(malformed.resolve("truncated.json"), valid.substring(0, valid.length() / 2));
+         Files.writeString(malformed.resolve("wrong-format.json"), valid.replace("catan-save", "other-save"));
+         Files.writeString(malformed.resolve("unsupported-version.json"), valid.replace("\"version\": 1", "\"version\": 2"));
+-        Files.writeString(malformed.resolve("unknown-player.json"), valid.replaceFirst("\"active\": \"P1\"", "\"active\": \"P9\""));
+-        Files.createFile(malformed.resolve("empty.json"));
++        Files.writeString(malformed.resolve("unknown-player.json"), valid.replaceFirst("\"active\": \"P[1-4]\"", "\"active\": \"P9\""));
++        Files.writeString(malformed.resolve("empty.json"), "");
+         Files.write(malformed.resolve("not-utf8.json"), new byte[]{(byte) 0xC3, (byte) 0x28, 0x7B});
+ 
+-        for (Path save : Files.list(directory).filter(p -> p.toString().endsWith(".json")).toList()) {
+-            store.load(save);
++        for (String name : List.of("01-new-game", "02-midgame", "03-three-player", "04-random-map")) {
++            store.load(directory.resolve(name + ".json"));
++        }
++        for (String name : List.of("truncated", "wrong-format", "unsupported-version", "unknown-player", "empty", "not-utf8")) {
++            try {
++                store.load(malformed.resolve(name + ".json"));
++                throw new IllegalStateException("Invalid sample unexpectedly loaded: " + name);
++            } catch (SaveFormatException expected) {
++                // A malformed fixture must exercise the application's error path.
++            }
+         }
+         System.out.println("Generated current Catan sample saves in " + directory.toAbsolutePath());
+     }

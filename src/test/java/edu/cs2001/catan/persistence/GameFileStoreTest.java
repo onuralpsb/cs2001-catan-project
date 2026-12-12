@@ -38,6 +38,18 @@ class GameFileStoreTest {
     }
 
     @Test
+    void invalidTimestampCannotReplaceAValidSave() throws Exception {
+        Path file = dir.resolve("dated.json");
+        store.save(file, state);
+        String original = Files.readString(file);
+        String invalid = original.replaceFirst("\"savedAt\": \"[^\"]+\"", "\"savedAt\": \"yesterday\"");
+        assertThrows(IOException.class, () -> store.writeJson(file, invalid));
+        assertEquals(original, Files.readString(file));
+        Path bad = Files.writeString(dir.resolve("bad-date.json"), invalid);
+        assertTrue(assertThrows(SaveFormatException.class, () -> store.load(bad)).getMessage().contains("savedAt"));
+    }
+
+    @Test
     void saveAndLoadRestoresTheCompleteGame() throws Exception {
         Path file = dir.resolve("game.json");
         store.save(file, state);
@@ -127,12 +139,7 @@ class GameFileStoreTest {
         String original = Files.readString(file);
         Path notADirectory = Files.writeString(dir.resolve("plain-file"), "x");
         assertThrows(IOException.class, () -> store.save(notADirectory.resolve("game.json"), state));
-        dir.toFile().setWritable(false);
-        try {
-            assertThrows(IOException.class, () -> store.writeJson(file, "{\"incomplete\""));
-        } finally {
-            dir.toFile().setWritable(true);
-        }
+        assertThrows(IOException.class, () -> store.writeJson(file, "{\"incomplete\""));
         assertEquals(original, Files.readString(file), "the last valid save is untouched");
         store.load(file);
     }

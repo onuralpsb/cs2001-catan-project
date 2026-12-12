@@ -281,7 +281,7 @@
   "developmentDeck": ["VP-02", "RB-02", "WF-01", "KN-12", "KN-14", "KN-03", "KN-09", "KN-13", "RB-01", "KN-10", "KN-05", "VP-01", "KN-11", "VP-03", "KN-02", "VP-04", "KN-04", "WF-02", "MO-02", "VP-05", "KN-01"],
   "turn": {
     "number": 59,
-    "active": "P3",
+    "active": "P9",
     "phase": "ACTION",
     "phaseAfterRobber": "ACTION",
     "setupStep": 8,

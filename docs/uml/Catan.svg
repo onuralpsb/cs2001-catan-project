@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="512" height="316" preserveAspectRatio="xMinYMin meet" viewBox="0 0 512 316" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="512" height="316"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-316)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="3" y="269" width="101" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="29.9296875" y="288" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,576) scale(1,-1)">GameEngine</text>
+			<text x="29.512890624999997" y="275" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,550) scale(1,-1)">rule operations</text>
+			<rect x="159" y="269" width="107" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="192.00390625" y="288" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,576) scale(1,-1)">GameState</text>
+			<text x="193.385546875" y="275" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,550) scale(1,-1)">active game</text>
+			<rect x="347" y="269" width="162" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="416.76953125" y="288" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,576) scale(1,-1)">Board</text>
+			<text x="393.9283203125" y="275" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,550) scale(1,-1)">vertices, edges, hexes</text>
+			<path d="M 104,287 L 159,287 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 266,287 L 347,287 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="266 287, 271 283.7, 276 287, 271 290.3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,39%,35%); fill-rule: evenodd;"/>
+			<rect x="24" y="194" width="179" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="76.810546875" y="213" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,426) scale(1,-1)">«abstract» Building</text>
+			<text x="61.400195312499996" y="200" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,400) scale(1,-1)">− owner: Player  /  − location: int</text>
+			<rect x="303" y="194" width="178" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="341.642578125" y="213" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,426) scale(1,-1)">«interface» PlacementRule</text>
+			<text x="328.419921875" y="200" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,400) scale(1,-1)">+ check(board, player, location, context)</text>
+			<path d="M 203,211 L 303,211 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="220.72548828125" y="217" style="font-family: Body; font-size: 7.3px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,434) scale(1,-1)">getPlacementRule()</text>
+			<rect x="9" y="116" width="64" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="31.314453125" y="135" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,270) scale(1,-1)">Road</text>
+			<text x="28.1908203125" y="122" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,244) scale(1,-1)">0 points</text>
+			<rect x="78" y="116" width="77" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="95.875" y="135" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,270) scale(1,-1)">Settlement</text>
+			<text x="105.218359375" y="122" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,244) scale(1,-1)">1 point</text>
+			<rect x="160" y="116" width="56" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="180.658203125" y="135" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,270) scale(1,-1)">City</text>
+			<text x="175.1908203125" y="122" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,244) scale(1,-1)">2 points</text>
+			<path d="M 41,151 L 41,168 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 116,151 L 116,168 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188,151 L 188,168 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 41,168 L 188,168 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 113,168 L 113,187 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="113 194, 109 187, 117 187" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="237.0" y="116" width="88.0" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="243.34765625" y="135" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,270) scale(1,-1)">RoadPlacementRule</text>
+			<text x="267.45078125" y="122" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,244) scale(1,-1)">check(...)</text>
+			<path d="M 281,151 L 281,168 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 2;"/>
+			<rect x="326.5" y="116" width="93.0" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="329.5" y="135" style="font-family: Heavy; font-size: 7.161702640781382px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,270) scale(1,-1)">SettlementPlacementRule</text>
+			<text x="359.45078125" y="122" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,244) scale(1,-1)">check(...)</text>
+			<path d="M 373,151 L 373,168 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 2;"/>
+			<rect x="423.0" y="116" width="88.0" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="431.69140625" y="135" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,270) scale(1,-1)">CityPlacementRule</text>
+			<text x="453.45078125" y="122" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,244) scale(1,-1)">check(...)</text>
+			<path d="M 467,151 L 467,168 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 2;"/>
+			<path d="M 281,168 L 467,168 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 2;"/>
+			<path d="M 392,168 L 392,187 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 2;"/>
+			<polygon points="392 194, 388 187, 396 187" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="3" y="37" width="106" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="34.810546875" y="56" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,112) scale(1,-1)">MainFrame</text>
+			<text x="25.238281249999996" y="43" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,86) scale(1,-1)">Swing coordination</text>
+			<rect x="159" y="37" width="107" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="185.158203125" y="56" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,112) scale(1,-1)">GameFileStore</text>
+			<text x="191.7771484375" y="43" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,86) scale(1,-1)">+ load / save</text>
+			<rect x="347" y="37" width="162" height="35" rx="3" ry="3" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(93%,96%,94%); fill-rule: evenodd;"/>
+			<text x="396.001953125" y="56" style="font-family: Heavy; font-size: 8px;fill: rgb(9%,20%,19%); stroke:none;" transform="translate(0,112) scale(1,-1)">GameStateCodec</text>
+			<text x="397.7041015625" y="43" style="font-family: Body; font-size: 7.2px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,86) scale(1,-1)">+ decode / encode</text>
+			<path d="M 109,55 L 159,55 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 266,55 L 347,55 Z" style="stroke: rgb(7%,39%,35%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 2;"/>
+			<text x="2" y="7" style="font-family: Body; font-size: 7.8px;fill: rgb(31%,38%,37%); stroke:none;" transform="translate(0,14) scale(1,-1)">Line: association  •  Diamond: composition  •  Triangle: inheritance  •  Dashed triangle: realization</text>
+		</g>
+	</g>
+</svg>

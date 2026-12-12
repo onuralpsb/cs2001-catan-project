@@ -79,5 +79,6 @@ state. A bad file leaves the current game untouched. Text is UTF-8; duplicate JS
 escapes, unescaped control characters and nesting beyond 64 levels are rejected.
 
 Writes go to a temporary file beside the destination. The temporary file is read back and
-validated before it replaces the destination atomically. If writing fails, the previous save is
-left intact.
+validated before replacement. Files.move requests an atomic replacement. If the filesystem does not support atomic moves, the application uses a regular replacement. A validation failure leaves the previous file intact.
+
+The writer records an ISO-8601 instant in savedAt. Older version-1 files may omit it. A present invalid instant is rejected.

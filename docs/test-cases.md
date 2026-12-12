@@ -1,40 +1,24 @@
-# Test appendix — Catan
+# Documented test cases
 
-Tests use JUnit 5 and run with `mvn test`. In a headless environment, run `mvn test -Dheadless=true`;
-the Swing workflow tests are skipped automatically when no display is available.
+Observed results were obtained by running the submitted implementation. The complete 105-test run is recorded in test-results/test-run.tsv and the Maven logs.
 
-## A. Board and game rules
-
-| Area | Coverage |
-|---|---|
-| Board | 19 hexes, 54 vertices, 72 edges; terrain, number tokens, harbors; standard and random map generation; red-number spacing |
-| Setup | Forward then reverse settlement placement; distance rule; roads must touch the new settlement; starting resources |
-| Production | Dice values, settlement/city yield, robber blocking, bank shortage handling |
-| Building | Resource costs, road connection, opponent interruption, distance rule, city upgrade, piece limits, legal placement |
-| Robber | Seven discard limit, invalid discard recovery, movement and stealing eligibility |
-| Trading | Bank rates from harbors and player offers; invalid offers are rejected |
-| Development cards | Purchase, Knight, Monopoly, Windfall, Road Builders, hidden Victory Points, one-card-per-turn limit |
-| Awards and victory | Longest Road network/ties/cuts, Largest Army, 10-point win and active-turn condition |
-| Simulation | Seeded computer games finish with a winner while preserving state invariants |
-| Model | Resource arithmetic, board pieces, card kinds and shared player-agent interfaces |
-
-## B. Persistence
-
-`GameFileStoreTest` covers full-state save/load, Unicode names, UTF-8 BOM handling, empty/missing/
-invalid files, malformed JSON, unknown references, duplicate/missing development cards, inconsistent
-states and failed writes that must leave the old save intact. `JsonTest` covers escaping,
-round-tripping Unicode and malformed JSON.
-
-## C. GUI workflows
-
-`GuiWorkflowTest` drives actual Swing controls on the event-dispatch thread. It covers new-game setup,
-board placement, dice, roads and settlements, illegal placements, robber movement, player/bank trades,
-development cards, computer turns, hot-seat handover, player details, save/load and the win screen.
-It is skipped in headless mode.
-
-## D. Current run
-
-Verified with Java 21 using `mvn -Dheadless=true test`: **102 tests discovered, 85 passed, 0 failed,
-17 GUI tests skipped** because headless mode was requested. The GUI workflow tests also passed in an
-interactive desktop run during development; this environment could not repeat that run because its
-Swing process aborted while starting the GUI test class.
+| ID | JUnit method | Setup / input | Expected | Observed | Status |
+| --- | --- | --- | --- | --- | --- |
+| 01 | islandHasNineteenTilesFiftyFourVerticesAndSeventyTwoEdges | Create a new island | 19 hexes, 54 vertices and 72 edges | 19 / 54 / 72 | PASS |
+| 02 | setupRoadMustTouchTheNewSettlement | Select a setup road away from the new settlement | Reject the disconnected road | Disconnected edge rejected | PASS |
+| 03 | buildingsDifferInPointsProductionAndPlacementRule | Visit Road, Settlement and City through Building references | Points and production are 0, 1, 2 with three rule types | Values and rule types matched | PASS |
+| 04 | settlementsProduceOneAndCitiesTwo | Place a settlement and city beside an 8. Roll 5 + 3 | Owners receive 1 and 2 resources, third player receives 0 | Hands 1 / 2 / 0 | PASS |
+| 05 | theRobberBlocksItsTile | Put the robber on an 8. Roll 4 + 4 | Adjacent buildings produce nothing | Both hands stayed at 0 | PASS |
+| 06 | aSevenMakesBigHandsDiscardHalfAndProducesNothing | Roll 3 + 4 with hands of 9, 8 and 7 cards | Hands become 5, 4, 7. Enter robber phase | 5 / 4 / 7 and MOVE_ROBBER | PASS |
+| 07 | missingResourcesAreNamedAndNothingChanges | Try to build without sufficient resources | Name missing resources and preserve state | Error and unchanged state verified | PASS |
+| 08 | theBankTradesFourForOne | Trade with the bank without a harbor | Give four cards and receive one | Resource counts matched | PASS |
+| 09 | aDeclinedTradeChangesNothing | Have the partner decline a valid offer | Preserve both hands | Both hands unchanged | PASS |
+| 10 | g03_rollButtonRollsOnceAndEnablesBuilding | Click Roll in the GUI | Disable a second roll and enable building | Button states matched | PASS |
+| 11 | g05_unaffordableBuildShowsTheReasonAndCancelWorks | Open an unaffordable build and cancel placement | Explain the cost and exit placement mode | Message and cancellation verified | PASS |
+| 12 | g06_clicksOutsideTheHighlightedTargetsAreIgnored | Click outside highlighted placement targets | Do not apply a move | Illegal click had no effect | PASS |
+| 13 | g13_playersTableFiltersAndShowsDetails | Filter the table and open player details | Details belong to the selected visible player | Expected player matched | PASS |
+| 14 | g14_saveThenLoadAndRejectABrokenFile | Save, reopen, then load a broken file through the GUI | Restore valid save and preserve game after bad load | Round trip and recovery passed | PASS |
+| 15 | g16_theTenthPointEndsTheGameAndShowsTheStandings | Earn the tenth point through the GUI | End the game and show standings | End state and standings verified | PASS |
+| 16 | invalidTimestampCannotReplaceAValidSave | Write invalid savedAt over a valid save | Reject the write and retain the previous save | Error and previous file verified | PASS |
+| 17 | statisticsCountOnlyValidRollsAndIncludeEmptyBins | Supply totals 2, 7, 12, an incorrect sum and a text event | Count three rolls and show zero for empty bins | All 11 bins and count matched | PASS |
+| 18 | computerAndScriptedPlayersShareTheAgentInterface | Ask two PlayerAgent implementations to discard four cards | Both return an affordable four-card selection | Both implementations met contract | PASS |

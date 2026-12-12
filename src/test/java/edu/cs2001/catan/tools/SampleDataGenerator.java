@@ -12,11 +12,11 @@ import edu.cs2001.catan.model.GameState;
 import edu.cs2001.catan.model.GameRuleException;
 import edu.cs2001.catan.model.PlayerKind;
 import edu.cs2001.catan.persistence.GameFileStore;
+import edu.cs2001.catan.persistence.SaveFormatException;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 
@@ -28,13 +28,6 @@ public final class SampleDataGenerator {
 
     public static void main(String[] args) throws Exception {
         Path directory = Path.of(args.length == 0 ? "sample-data" : args[0]);
-        if (Files.exists(directory)) {
-            try (var paths = Files.walk(directory)) {
-                for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) {
-                    Files.delete(path);
-                }
-            }
-        }
         Path malformed = Files.createDirectories(directory.resolve("malformed"));
         GameFileStore store = new GameFileStore();
 
@@ -47,12 +40,20 @@ public final class SampleDataGenerator {
         Files.writeString(malformed.resolve("truncated.json"), valid.substring(0, valid.length() / 2));
         Files.writeString(malformed.resolve("wrong-format.json"), valid.replace("catan-save", "other-save"));
         Files.writeString(malformed.resolve("unsupported-version.json"), valid.replace("\"version\": 1", "\"version\": 2"));
-        Files.writeString(malformed.resolve("unknown-player.json"), valid.replaceFirst("\"active\": \"P1\"", "\"active\": \"P9\""));
-        Files.createFile(malformed.resolve("empty.json"));
+        Files.writeString(malformed.resolve("unknown-player.json"), valid.replaceFirst("\"active\": \"P[1-4]\"", "\"active\": \"P9\""));
+        Files.writeString(malformed.resolve("empty.json"), "");
         Files.write(malformed.resolve("not-utf8.json"), new byte[]{(byte) 0xC3, (byte) 0x28, 0x7B});
 
-        for (Path save : Files.list(directory).filter(p -> p.toString().endsWith(".json")).toList()) {
-            store.load(save);
+        for (String name : List.of("01-new-game", "02-midgame", "03-three-player", "04-random-map")) {
+            store.load(directory.resolve(name + ".json"));
+        }
+        for (String name : List.of("truncated", "wrong-format", "unsupported-version", "unknown-player", "empty", "not-utf8")) {
+            try {
+                store.load(malformed.resolve(name + ".json"));
+                throw new IllegalStateException("Invalid sample unexpectedly loaded: " + name);
+            } catch (SaveFormatException expected) {
+                // A malformed fixture must exercise the application's error path.
+            }
         }
         System.out.println("Generated current Catan sample saves in " + directory.toAbsolutePath());
     }

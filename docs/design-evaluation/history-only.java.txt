@@ -1,0 +1,17 @@
+package edu.cs2001.catan.gui;
+
+import java.util.List;
+
+/** A read-only view over the retained, chronological game events. */
+enum JournalView {
+    HISTORY("History") {
+        @Override String render(List<String> events) {
+            return String.join("\n", events);
+        }
+    };
+
+    private final String label;
+    JournalView(String label) { this.label = label; }
+    abstract String render(List<String> events);
+    @Override public String toString() { return label; }
+}

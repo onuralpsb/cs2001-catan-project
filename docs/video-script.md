@@ -1,26 +1,16 @@
-# Catan demonstration video script (about 10 minutes)
+# Two-person demonstration script
 
-Show the application running and explain the rules, design and tests as you demonstrate them.
-**[O]** is Onur Alp Sabuncu and **[Ç]** is Çağrı Oyar; adjust the speaker split to match your
-contributions.
+Target duration is 18 minutes. Record the application from this release. Both students should introduce themselves and identify the work they actually implemented, tested or reviewed.
 
-## Preparation
-
-- Build and start the app: `mvn package && java -jar target/catan.jar`.
-- Keep the README, in-app rules and source files open for reference.
-- Use **New game** to set up one human and computer players on the standard map.
-
-| Time | Speaker | Demonstration |
+| Time | Presenter | Live demonstration |
 |---|---|---|
-| 0:00–1:00 | O + Ç | Introduce the project and explain that it is a Java 21/Swing implementation of Catan for 3–4 players. |
-| 1:00–2:00 | Ç | Show the welcome screen and new-game dialog. Point out the player/controller choices, standard and random maps, and optional reproducible seed. Demonstrate a validation error, then start the game. |
-| 2:00–4:00 | O | Play the setup rounds by placing settlements and adjacent roads on highlighted board locations. Explain the distance rule and the starting resources from the second settlement. |
-| 4:00–6:00 | Ç | Roll the dice, identify producing terrain and resources, then demonstrate a bank trade and a build. Show a development-card purchase or play if the current hand allows it. |
-| 6:00–7:00 | O | Explain robber movement on a 7, the hand limit and stealing. Show the player summary, game log and hot-seat hand privacy. |
-| 7:00–8:00 | Ç | Save a game, make a move, then load the save. Open a malformed example from `sample-data/malformed/` to show validation without losing the current game. |
-| 8:00–9:00 | O | Walk through `Board`, `Player`, `GameState`, `GameEngine` and `ComputerTurnPlanner`. Show how rules are checked by the same engine for human and computer turns, and how the board is drawn by `BoardPanel`. |
-| 9:00–10:00 | Ç | Run `mvn test -Dheadless=true`. Explain that domain, persistence, board and simulation tests run headlessly; GUI workflow tests require a desktop display. Close with each student's contribution. |
+| 00:00–02:00 | Çağrı | Show the project folder and JDK version. Launch the JAR. Start a three-player game. |
+| 02:00–04:30 | Onur Alp | Place a setup settlement and adjacent road. Attempt an illegal target. Explain highlights and setup order. |
+| 04:30–07:00 | Çağrı | Open 02-midgame.json. Continue according to the active phase. Roll and compare resources with the journal and Dice statistics. |
+| 07:00–09:00 | Onur Alp | Demonstrate a bank trade, an invalid offer and cancellation of a build. Compare resources before and after. Filter Players and open details. |
+| 09:00–11:30 | Çağrı | Save as a new file and reopen it. Try truncated.json. Show that the error preserves the active game. |
+| 11:30–14:00 | Onur Alp | Open Building, Road, City and PlacementRule. Trace engine validation and production calls. Explain the hierarchy in your own words. |
+| 14:00–16:00 | Çağrı | Trace MenuActionHandler, SwingWorker and GameFileStore. Run the invalid timestamp test and explain file recovery. |
+| 16:00–18:00 | Both | Run JournalViewTest and show the control/intervention diff. Make a small live change, predict its result and rerun the relevant test. Explain actual contributions and limitations. |
 
-Before recording, confirm the on-screen labels and behavior match the current build. For a fresh
-game, the player count is 3 or 4, the win target is 10 points, and the map can be standard or
-random.
+Check sound, runtime behavior, version consistency and the 15–20-minute duration before submission. Add the recording to the team package or follow any separate video-upload instructions issued by the course.

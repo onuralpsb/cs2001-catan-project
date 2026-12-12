@@ -110,7 +110,7 @@ public final class MainFrame extends JFrame implements GameCommands {
         this.dialogs = dialogs;
         this.store = store;
         this.playersPanel = new PlayersPanel(dialogs);
-        this.humanAgent = new SwingHumanAgent(this, dialogs, () -> viewer, p -> viewer = p);
+        this.humanAgent = new SwingHumanAgent(this, dialogs, () -> viewer, this::setViewer);
         this.botTimer = new Timer(botDelayMs, e -> computerStep());
         botTimer.setRepeats(false);
 
@@ -681,6 +681,7 @@ public final class MainFrame extends JFrame implements GameCommands {
         Player active = s.getActivePlayer();
         if (!s.isGameOver() && active.isHuman() && s.getHumanCount() > 1 && viewer != null && viewer != active
                 && !s.getPhase().isSetup() && s.getPhase() != TurnPhase.ROLL) {
+            setViewer(null);
             dialogs.handover(this, active.getName(), "Return the computer to " + active.getName() + " to continue the turn.");
             viewer = active;
         }
@@ -826,8 +827,19 @@ public final class MainFrame extends JFrame implements GameCommands {
     // View updates
     // =============================================================================
 
+    private void setViewer(Player player) {
+        viewer = player;
+        refreshViews();
+    }
+
     private void setBusy(boolean busy, String message) {
         this.busy = busy;
+        if (busy) {
+            botTimer.stop();
+        } else if (session != null && !session.getState().isGameOver()
+                && !session.getState().getActivePlayer().isHuman()) {
+            botTimer.restart();
+        }
         if (message != null) {
             setStatus(message, false);
         }

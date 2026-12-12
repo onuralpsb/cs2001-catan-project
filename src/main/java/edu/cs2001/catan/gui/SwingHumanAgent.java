@@ -36,6 +36,7 @@ final class SwingHumanAgent implements PlayerAgent {
 
     private void ensureViewer(Player p, GameState state, String reason) {
         if (state.getHumanCount() > 1 && viewer.get() != p) {
+            viewerChanged.accept(null);
             dialogs.handover(parent, p.getName(), reason);
         }
         viewerChanged.accept(p);

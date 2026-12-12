@@ -1,0 +1,94 @@
+Access denied.
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< edu.cs2001:catan >--------------------------
+[INFO] Building Catan - CS2001 Topic 50 (Catan) board game 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ catan ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ catan ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 73 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ catan ---
+[INFO] skip non existing resourceDirectory [project]\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ catan ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 19 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ catan ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.cs2001.catan.gui.GuiWorkflowTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.873 s -- in edu.cs2001.catan.gui.GuiWorkflowTest
+[INFO] Running edu.cs2001.catan.logic.AwardTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.cs2001.catan.logic.AwardTest
+[INFO] Running edu.cs2001.catan.logic.BuildTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in edu.cs2001.catan.logic.BuildTest
+[INFO] Running edu.cs2001.catan.logic.DevelopmentCardTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in edu.cs2001.catan.logic.DevelopmentCardTest
+[INFO] Running edu.cs2001.catan.logic.FullGameSimulationTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.103 s -- in edu.cs2001.catan.logic.FullGameSimulationTest
+[INFO] Running edu.cs2001.catan.logic.ProductionTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in edu.cs2001.catan.logic.ProductionTest
+[INFO] Running edu.cs2001.catan.logic.RobberTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in edu.cs2001.catan.logic.RobberTest
+[INFO] Running edu.cs2001.catan.logic.SetupTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in edu.cs2001.catan.logic.SetupTest
+[INFO] Running edu.cs2001.catan.logic.TradeTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in edu.cs2001.catan.logic.TradeTest
+[INFO] Running edu.cs2001.catan.logic.VictoryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in edu.cs2001.catan.logic.VictoryTest
+[INFO] Running edu.cs2001.catan.model.BoardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in edu.cs2001.catan.model.BoardTest
+[INFO] Running edu.cs2001.catan.model.PolymorphismTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in edu.cs2001.catan.model.PolymorphismTest
+[INFO] Running edu.cs2001.catan.model.ResourceBundleTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in edu.cs2001.catan.model.ResourceBundleTest
+[INFO] Running edu.cs2001.catan.persistence.GameFileStoreTest
+[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.853 s <<< FAILURE! -- in edu.cs2001.catan.persistence.GameFileStoreTest
+[ERROR] edu.cs2001.catan.persistence.GameFileStoreTest.failedSaveKeepsThePreviousFile -- Time elapsed: 0.089 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.io.IOException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at edu.cs2001.catan.persistence.GameFileStoreTest.failedSaveKeepsThePreviousFile(GameFileStoreTest.java:132)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+[INFO] Running edu.cs2001.catan.persistence.JsonTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in edu.cs2001.catan.persistence.JsonTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   GameFileStoreTest.failedSaveKeepsThePreviousFile:132 Expected java.io.IOException to be thrown, but nothing was thrown.
+[INFO] 
+[ERROR] Tests run: 102, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.369 s
+[INFO] Finished at: 2026-12-12T22:48:37+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project catan: There are test failures.
+[ERROR] 
+[ERROR] See [project]\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

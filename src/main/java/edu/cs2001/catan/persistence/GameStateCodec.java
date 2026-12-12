@@ -149,6 +149,13 @@ public final class GameStateCodec {
         if (version != VERSION) {
             throw new SaveFormatException("Unsupported save file version " + version + ". This program reads version " + VERSION + ".");
         }
+        if (root.containsKey("savedAt")) {
+            try {
+                Instant.parse(string(root, "savedAt"));
+            } catch (java.time.format.DateTimeParseException error) {
+                throw new SaveFormatException("savedAt must be an ISO-8601 timestamp with an offset.", error);
+            }
+        }
         String map = string(root, "map");
         Board board = decodeBoard(object(root.get("board"), "board"));
 
