@@ -6,6 +6,7 @@ import edu.cs2001.catan.logic.MapLayout;
 import edu.cs2001.catan.logic.PlayerSpec;
 import edu.cs2001.catan.logic.TestFixtures;
 import edu.cs2001.catan.model.GameState;
+import edu.cs2001.catan.model.Award;
 import edu.cs2001.catan.model.PlayerKind;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,6 +36,43 @@ class GameFileStoreTest {
     void setUp() {
         state = TestFixtures.midGame(4, 2024L, 300);
         json = store.toJson(state);
+    }
+
+    @Test
+    void missingEarnedAwardCannotLowerTheScore() throws Exception {
+        GameState game = TestFixtures.midGame(4, 2027L, 180);
+        var leader = game.getAwardHolder(Award.LARGEST_ARMY).orElseThrow();
+        Path file = dir.resolve("army.json");
+        store.save(file, game);
+        int points = game.getTotalVictoryPoints(leader);
+        game.setAwardHolder(Award.LARGEST_ARMY, null);
+        assertRejected(game, "Largest Army");
+        assertThrows(IOException.class, () -> store.save(file, game));
+        GameState restored = store.load(file);
+        assertEquals(points, restored.getTotalVictoryPoints(restored.getPlayer(leader.getId())));
+    }
+
+    @Test
+    void setupRejectsRolledDice() throws Exception {
+        GameState game = TestFixtures.newGame(4, 2026L);
+        game.setDice(6, 6);
+        assertRejected(game, "dice");
+    }
+
+    @Test
+    void setupRejectsDevelopmentCardEffects() throws Exception {
+        GameState game = TestFixtures.newGame(3, 2026L);
+        game.setDevelopmentCardPlayed(true);
+        game.setFreeRoads(2);
+        assertRejected(game, "development card");
+        game.setFreeRoads(0);
+        assertRejected(game, "development card");
+    }
+
+    private void assertRejected(GameState game, String reason) throws IOException {
+        Path file = Files.writeString(dir.resolve("invalid.json"), store.toJson(game));
+        var error = assertThrows(SaveFormatException.class, () -> store.load(file));
+        assertTrue(error.getMessage().contains(reason), error.getMessage());
     }
 
     @Test

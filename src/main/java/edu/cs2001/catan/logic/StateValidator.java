@@ -184,6 +184,12 @@ public final class StateValidator {
     private static void checkTurn(GameState s, List<String> errors) {
         TurnPhase phase = s.getPhase();
         if (phase.isSetup()) {
+            if (s.getRollTotal() != 0) {
+                errors.add("The dice must be unrolled during setup.");
+            }
+            if (s.isDevelopmentCardPlayed() || s.getFreeRoads() != 0) {
+                errors.add("No development card may be played or grant free roads during setup.");
+            }
             if (s.getTurnNumber() != 0) {
                 errors.add("The turn number must be 0 during setup.");
             }
@@ -232,18 +238,13 @@ public final class StateValidator {
 
     private static void checkAwards(GameState s, List<String> errors) {
         for (Award a : Award.values()) {
-            s.getAwardHolder(a).ifPresent(holder -> {
-                Map<Player, Integer> values = AwardResolver.values(s, a);
-                int mine = values.get(holder);
-                if (mine < a.getMinimum()) {
-                    errors.add(holder.getName() + " holds " + a + " without " + a.getRequirement() + ".");
-                }
-                for (Map.Entry<Player, Integer> e : values.entrySet()) {
-                    if (e.getValue() > mine) {
-                        errors.add(holder.getName() + " holds " + a + " although " + e.getKey().getName() + " has more.");
-                    }
-                }
-            });
+            Player holder = s.getAwardHolder(a).orElse(null);
+            Player expected = AwardResolver.resolve(holder, AwardResolver.values(s, a), a.getMinimum());
+            if (holder != expected) {
+                errors.add(expected == null
+                        ? "No player should hold " + a + " in this position."
+                        : expected.getName() + " should hold " + a + " in this position.");
+            }
         }
     }
 }
