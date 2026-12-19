@@ -82,3 +82,7 @@ Writes go to a temporary file beside the destination. The temporary file is read
 validated before replacement. Files.move requests an atomic replacement. If the filesystem does not support atomic moves, the application uses a regular replacement. A validation failure leaves the previous file intact.
 
 The writer records an ISO-8601 instant in savedAt. Older version-1 files may omit it. A present invalid instant is rejected.
+
+## Setup and award invariants
+
+Both setup phases require dice [0, 0], developmentCardPlayed false and freeRoads 0. A sole eligible award leader must be recorded. An eligible incumbent retains a tied lead. A tie with no incumbent may remain unclaimed. Validation rejects inconsistent saves before installation or disk replacement.

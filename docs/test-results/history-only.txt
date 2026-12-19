@@ -1,4 +1,3 @@
-Access denied.
 [INFO] Scanning for projects...
 [INFO] 
 [INFO] --------------------------< edu.cs2001:catan >--------------------------

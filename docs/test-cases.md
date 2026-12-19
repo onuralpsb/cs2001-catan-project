@@ -1,6 +1,6 @@
 # Documented test cases
 
-Observed results were obtained by running the submitted implementation. The complete 105-test run is recorded in test-results/test-run.tsv and the Maven logs.
+Observed results were obtained by running the submitted implementation. The complete 108-test run is recorded in test-results/test-run.tsv and the Maven logs.
 
 | ID | JUnit method | Setup / input | Expected | Observed | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -22,3 +22,6 @@ Observed results were obtained by running the submitted implementation. The comp
 | 16 | invalidTimestampCannotReplaceAValidSave | Write invalid savedAt over a valid save | Reject the write and retain the previous save | Error and previous file verified | PASS |
 | 17 | statisticsCountOnlyValidRollsAndIncludeEmptyBins | Supply totals 2, 7, 12, an incorrect sum and a text event | Count three rolls and show zero for empty bins | All 11 bins and count matched | PASS |
 | 18 | computerAndScriptedPlayersShareTheAgentInterface | Ask two PlayerAgent implementations to discard four cards | Both return an affordable four-card selection | Both implementations met contract | PASS |
+| 19 | missingEarnedAwardCannotLowerTheScore | Remove the earned Largest Army award from a seeded game | Reject load and write. Preserve the original score | Both operations rejected. Score preserved | PASS |
+| 20 | setupRejectsRolledDice | Set both setup dice to six | Reject rolls before normal turns | Rejected with a dice error | PASS |
+| 21 | setupRejectsDevelopmentCardEffects | Mark a card played in setup with two free roads, then zero | Reject both inconsistent states | Both loads rejected | PASS |

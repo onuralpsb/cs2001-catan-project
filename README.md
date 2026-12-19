@@ -4,7 +4,7 @@
 
 Repository — https://github.com/onuralpsb/cs2001-catan-project
 
-The release is based on commit 86b9556 and includes the local changes documented in the report and docs/design-evaluation/source-changes.patch.
+Verified code revision acbc842. See docs/report/Catan_Technical_Report.pdf for the application design and verification results.
 
 ## Open and inspect the shared archive
 
@@ -69,7 +69,7 @@ On Linux/macOS, use a colon between the classpath entries. The generator validat
 
 ## Submission documents
 
-- docs/report/Catan_Technical_Report.pdf — 10-page report and two-page test appendix.
+- docs/report/Catan_Technical_Report.pdf — 13-page report and three-page test appendix.
 - docs/report/Report.md — editable report text.
 - docs/Requirements_Audit.pdf — assessment against the general course requirements.
 - docs/test-cases.md and docs/test-results/ — documented cases and actual execution evidence.
@@ -77,6 +77,6 @@ On Linux/macOS, use a colon between the classpath entries. The generator validat
 - docs/contributions.md and docs/ai-use-statement.md — contribution plan and AI disclosure.
 - docs/video-script.md — 18-minute two-person demonstration plan.
 
-The demonstration recording and confirmation of individual contributions are pending. Both students must understand the complete system and be prepared for individual questioning and a small live change.
+The demo script covers both presenters, live validation, save recovery and a source walkthrough.
 
 This educational implementation is unaffiliated with the Catan publisher. JUnit license and rule references are identified in the AI statement and report.

@@ -1,18 +1,18 @@
 # AI-use statement
 
-## Claude
+## Claude Code
 
-The upstream repository declares Claude Code use for architecture, Java implementation, tests, sample data and documentation drafts. This description is based on the repository's own statement.
+Supported architecture planning, Java and test generation, sample data and initial documentation.
 
 ## OpenAI Codex / GPT
 
-Used for reviewing this release, persistence and Swing fixes, dice statistics, test execution, screenshots and documentation.
+Assisted with implementation, debugging, test execution, diagrams and report preparation.
 
-## Verification examples
+## Checks and corrections
 
-Invalid data replacing a valid save was checked on Windows. Invalid savedAt rejection was added to an automated test. Dice statistics were checked against inconsistent sums and empty bins. Test results and source changes are included.
+The review reproduced three invalid saves, added regression tests and verified their rejection. Journal tests also check incorrect sums and empty frequency bins.
 
-Both students remain responsible for every submitted line and for explaining, tracing, debugging and modifying the application. Each student must confirm the specific reviews and corrections they personally performed.
+Both students remain responsible for every submitted line and for explaining, tracing, debugging and modifying the application.
 
 ## Dependencies, assets and references
 

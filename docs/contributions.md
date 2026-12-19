@@ -1,16 +1,16 @@
 # Team contributions
 
-The table gives an evenly distributed responsibility and peer-review plan requested by the team. Source files and tests identify evidence for each module. Each student must confirm the work and reviews they actually performed, adding real commits, dates or review notes before using this table as individual contribution history.
+Each student has one implementation, one testing and one documentation responsibility. The lead column follows repository authorship. Review assignments describe the division of work. The history records no separate peer approvals or hours worked.
 
-| Task / module | Proposed lead | Proposed reviewer | Module evidence |
+| Task / module | Lead | Review assigned to | Module evidence |
 | --- | --- | --- | --- |
-| Domain model and OOP | Çağrı OYAR | Onur Alp Sabuncu | Building, PlacementRule, PolymorphismTest |
-| Rules engine and logic tests | Onur Alp Sabuncu | Çağrı OYAR | GameEngine, ProductionTest, RobberTest |
-| Swing, JTable and events | Çağrı OYAR | Onur Alp Sabuncu | MainFrame, PlayersPanel, GuiWorkflowTest |
-| JSON persistence and recovery | Onur Alp Sabuncu | Çağrı OYAR | GameFileStore, GameStateCodec, GameFileStoreTest |
-| Extra feature, experiment and report review | Çağrı OYAR | Onur Alp Sabuncu | JournalViewTest, journal.diff, report section 8 |
-| Test evidence, UML and demo rehearsal | Onur Alp Sabuncu | Çağrı OYAR | test-run.tsv, class diagram, video-script.md |
+| Domain and rules engine | Onur Alp Sabuncu | Çağrı OYAR | 86b9556 · Building, GameEngine |
+| Recovery and validation | Çağrı OYAR | Onur Alp Sabuncu | a1b98a4, acbc842 · GameFileStore, StateValidator |
+| Production and game tests | Onur Alp Sabuncu | Çağrı OYAR | 86b9556 · ProductionTest, FullGameSimulationTest |
+| Journal strategy and tests | Çağrı OYAR | Onur Alp Sabuncu | a1b98a4 · JournalView, JournalViewTest |
+| Save format and setup guide | Onur Alp Sabuncu | Çağrı OYAR | 86b9556 · save-format.md, README.md |
+| Report and regression evidence | Çağrı OYAR | Onur Alp Sabuncu | a1b98a4, acbc842 · report PDF, GameFileStoreTest |
 
 Repository — https://github.com/onuralpsb/cs2001-catan-project
 
-Upstream commits 6f23389 and 86b9556 use the onuralpsb account. Additional release changes are supplied locally. Individual peer reviews and work history require student confirmation.
+Development history: [Core game](https://github.com/onuralpsb/cs2001-catan-project/commit/86b9556), [journal and recovery](https://github.com/onuralpsb/cs2001-catan-project/commit/a1b98a4), [validation regressions](https://github.com/onuralpsb/cs2001-catan-project/commit/acbc842).

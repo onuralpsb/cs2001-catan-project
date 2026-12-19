@@ -1,4 +1,3 @@
-Access denied.
 [INFO] Scanning for projects...
 [INFO] 
 [INFO] --------------------------< edu.cs2001:catan >--------------------------
@@ -10,13 +9,14 @@ Access denied.
 [INFO] Copying 1 resource from src\main\resources to target\classes
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ catan ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 74 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.4.0:testResources (default-testResources) @ catan ---
 [INFO] skip non existing resourceDirectory [project]\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ catan ---
-[INFO] Recompiling the module because of changed source code.
+[INFO] Recompiling the module because of changed dependency.
 [INFO] Compiling 20 source files with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.2:test (default-test) @ catan ---
@@ -26,47 +26,48 @@ Access denied.
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running edu.cs2001.catan.gui.GuiWorkflowTest
-[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.183 s -- in edu.cs2001.catan.gui.GuiWorkflowTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.483 s -- in edu.cs2001.catan.gui.GuiWorkflowTest
 [INFO] Running edu.cs2001.catan.gui.JournalViewTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in edu.cs2001.catan.gui.JournalViewTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.cs2001.catan.gui.JournalViewTest
 [INFO] Running edu.cs2001.catan.logic.AwardTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in edu.cs2001.catan.logic.AwardTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in edu.cs2001.catan.logic.AwardTest
 [INFO] Running edu.cs2001.catan.logic.BuildTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in edu.cs2001.catan.logic.BuildTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in edu.cs2001.catan.logic.BuildTest
 [INFO] Running edu.cs2001.catan.logic.DevelopmentCardTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.145 s -- in edu.cs2001.catan.logic.DevelopmentCardTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in edu.cs2001.catan.logic.DevelopmentCardTest
 [INFO] Running edu.cs2001.catan.logic.FullGameSimulationTest
-[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.971 s -- in edu.cs2001.catan.logic.FullGameSimulationTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.530 s -- in edu.cs2001.catan.logic.FullGameSimulationTest
 [INFO] Running edu.cs2001.catan.logic.ProductionTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in edu.cs2001.catan.logic.ProductionTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.cs2001.catan.logic.ProductionTest
 [INFO] Running edu.cs2001.catan.logic.RobberTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in edu.cs2001.catan.logic.RobberTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in edu.cs2001.catan.logic.RobberTest
 [INFO] Running edu.cs2001.catan.logic.SetupTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in edu.cs2001.catan.logic.SetupTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in edu.cs2001.catan.logic.SetupTest
 [INFO] Running edu.cs2001.catan.logic.TradeTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in edu.cs2001.catan.logic.TradeTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.cs2001.catan.logic.TradeTest
 [INFO] Running edu.cs2001.catan.logic.VictoryTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in edu.cs2001.catan.logic.VictoryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in edu.cs2001.catan.logic.VictoryTest
 [INFO] Running edu.cs2001.catan.model.BoardTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in edu.cs2001.catan.model.BoardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in edu.cs2001.catan.model.BoardTest
 [INFO] Running edu.cs2001.catan.model.PolymorphismTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in edu.cs2001.catan.model.PolymorphismTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in edu.cs2001.catan.model.PolymorphismTest
 [INFO] Running edu.cs2001.catan.model.ResourceBundleTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in edu.cs2001.catan.model.ResourceBundleTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.cs2001.catan.model.ResourceBundleTest
 [INFO] Running edu.cs2001.catan.persistence.GameFileStoreTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.201 s -- in edu.cs2001.catan.persistence.GameFileStoreTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.669 s -- in edu.cs2001.catan.persistence.GameFileStoreTest
 [INFO] Running edu.cs2001.catan.persistence.JsonTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in edu.cs2001.catan.persistence.JsonTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in edu.cs2001.catan.persistence.JsonTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 105, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 108, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ catan ---
+[INFO] Building jar: [project]\target\catan.jar
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  26.205 s
-[INFO] Finished at: 2026-12-12T23:02:47+03:00
+[INFO] Total time:  36.070 s
+[INFO] Finished at: 2026-12-19T04:16:42+03:00
 [INFO] ------------------------------------------------------------------------

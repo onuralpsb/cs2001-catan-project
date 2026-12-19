@@ -1,0 +1,92 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< edu.cs2001:catan >--------------------------
+[INFO] Building Catan - CS2001 Topic 50 (Catan) board game 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ catan ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ catan ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 74 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ catan ---
+[INFO] skip non existing resourceDirectory [project]\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ catan ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 20 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ catan ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.cs2001.catan.persistence.GameFileStoreTest
+[ERROR] Tests run: 12, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 6.408 s <<< FAILURE! -- in edu.cs2001.catan.persistence.GameFileStoreTest
+[ERROR] edu.cs2001.catan.persistence.GameFileStoreTest.setupRejectsDevelopmentCardEffects -- Time elapsed: 0.354 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected edu.cs2001.catan.persistence.SaveFormatException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at edu.cs2001.catan.persistence.GameFileStoreTest.assertRejected(GameFileStoreTest.java:74)
+	at edu.cs2001.catan.persistence.GameFileStoreTest.setupRejectsDevelopmentCardEffects(GameFileStoreTest.java:67)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+[ERROR] edu.cs2001.catan.persistence.GameFileStoreTest.missingEarnedAwardCannotLowerTheScore -- Time elapsed: 0.448 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected edu.cs2001.catan.persistence.SaveFormatException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at edu.cs2001.catan.persistence.GameFileStoreTest.assertRejected(GameFileStoreTest.java:74)
+	at edu.cs2001.catan.persistence.GameFileStoreTest.missingEarnedAwardCannotLowerTheScore(GameFileStoreTest.java:49)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+[ERROR] edu.cs2001.catan.persistence.GameFileStoreTest.setupRejectsRolledDice -- Time elapsed: 0.232 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected edu.cs2001.catan.persistence.SaveFormatException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at edu.cs2001.catan.persistence.GameFileStoreTest.assertRejected(GameFileStoreTest.java:74)
+	at edu.cs2001.catan.persistence.GameFileStoreTest.setupRejectsRolledDice(GameFileStoreTest.java:59)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   GameFileStoreTest.missingEarnedAwardCannotLowerTheScore:49->assertRejected:74 Expected edu.cs2001.catan.persistence.SaveFormatException to be thrown, but nothing was thrown.
+[ERROR]   GameFileStoreTest.setupRejectsDevelopmentCardEffects:67->assertRejected:74 Expected edu.cs2001.catan.persistence.SaveFormatException to be thrown, but nothing was thrown.
+[ERROR]   GameFileStoreTest.setupRejectsRolledDice:59->assertRejected:74 Expected edu.cs2001.catan.persistence.SaveFormatException to be thrown, but nothing was thrown.
+[INFO] 
+[ERROR] Tests run: 12, Failures: 3, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  33.982 s
+[INFO] Finished at: 2026-12-19T04:15:40+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project catan: There are test failures.
+[ERROR] 
+[ERROR] See [project]\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
