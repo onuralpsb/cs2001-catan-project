@@ -8,3 +8,7 @@ Historical comparisons are included for reproducibility.
 - history-only.txt records the one-test control for the journal strategy exercise.
 - before-fix.txt records three expected failures when the new GameFileStoreTest cases ran against the previous validator. Compare the 12-test class result in clean-build.txt.
 - test-run.tsv lists the successful release invocations extracted from Surefire XML.
+
+## Test timing change after acbc842
+
+On a two-core Linux machine, GuiWorkflowTest failed intermittently with "Timed out waiting" messages (g02, g11 and g17). The test ran the computer players with a 1 ms Swing timer. The timer could fire again before the previous step had finished refreshing the window, and Swing can drop an event in that case. The test delay is now 50 ms. The application uses 650 ms, so the game itself is not affected, and its sources and JAR are unchanged. The logs in this folder were recorded at acbc842, before this change.

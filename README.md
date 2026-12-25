@@ -4,7 +4,7 @@
 
 Repository — https://github.com/onuralpsb/cs2001-catan-project
 
-Verified code revision acbc842. See docs/report/Catan_Technical_Report.pdf for the application design and verification results.
+Verified code revision acbc842. Application sources and catan.jar are unchanged since then; a later commit only makes the GUI test timing more reliable (see docs/test-results/README.md). See docs/report/Catan_Technical_Report.pdf for the application design and verification results.
 
 ## Open and inspect the shared archive
 
@@ -75,8 +75,5 @@ On Linux/macOS, use a colon between the classpath entries. The generator validat
 - docs/test-cases.md and docs/test-results/ — documented cases and actual execution evidence.
 - docs/uml/, docs/screenshots/ and docs/design-evaluation/ — diagram, real application captures and controlled extension evidence.
 - docs/contributions.md and docs/ai-use-statement.md — contribution plan and AI disclosure.
-- docs/video-script.md — 18-minute two-person demonstration plan.
-
-The demo script covers both presenters, live validation, save recovery and a source walkthrough.
 
 This educational implementation is unaffiliated with the Catan publisher. JUnit license and rule references are identified in the AI statement and report.

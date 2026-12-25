@@ -63,7 +63,7 @@ class GuiWorkflowTest {
         dialogs = new ScriptedUiDialogs();
         frame = onEdt(() -> {
             MainFrame f = new MainFrame(dialogs, new GameFileStore());
-            f.setBotDelayMs(1);
+            f.setBotDelayMs(50); // must outlast one refresh, otherwise the Swing timer can drop an event
             f.setHumanAgent(new ComputerAgent()); // no modal decision dialogs during tests
             return f;
         });

@@ -87,7 +87,7 @@ The assessment follows the instructor's CS2001 General Project Requirements. The
 | --- | --- |
 | Project and data | Sources, resources, pom.xml, JAR, launcher, README and four valid/six invalid fixtures are packaged together. |
 | Report and evidence | 13-page report plus three appendix pages, UML, screenshots, tests, design exercise and statements are included. |
-| Team demonstration | The course requires 15–20 minutes of recorded execution by both students. See video-script.md for the planned sequence. |
+| Team demonstration | The course requires 15–20 minutes of recorded execution by both students. |
 
 ### 10  Report and demonstration content  •  Team demonstration
 

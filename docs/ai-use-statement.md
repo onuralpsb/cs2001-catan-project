@@ -2,7 +2,7 @@
 
 ## Claude Code
 
-Supported architecture planning, Java and test generation, sample data and initial documentation.
+Supported architecture planning, Java and test generation, sample data and initial documentation. Also used to draft the talking points for the demonstration video and to recheck the package against the course requirements.
 
 ## OpenAI Codex / GPT
 
